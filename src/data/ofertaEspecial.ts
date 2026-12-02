@@ -77,7 +77,7 @@ export const ofertaEspecial: OfertaEspecial = {
       nombre: "Stronger With You Powerfully",
       concentracion: "EDP",
       volumen_ml: 100,
-      precio_uyu: null,
+      precio_uyu: 4590,
       imagen: {
         src: "/ofertas/swy.webp",
         width: 1000,
@@ -106,9 +106,8 @@ export const ofertaEspecial: OfertaEspecial = {
       marca: "Ralph Lauren",
       nombre: "Polo Blue",
       concentracion: "EDP",
-      // ⚠️ Confirmar: el Polo Blue EDP se vende en 75 y 125 ml (no en 100).
       volumen_ml: 125,
-      precio_uyu: null,
+      precio_uyu: 4990,
       imagen: {
         src: "/ofertas/polo-blue.webp",
         width: 474,
@@ -142,7 +141,7 @@ export const ofertaEspecial: OfertaEspecial = {
       nombre: "212 Men NYC Parfum",
       concentracion: "EDP",
       volumen_ml: 100,
-      precio_uyu: null,
+      precio_uyu: 4990,
       imagen: {
         src: "/ofertas/212-men-nyc.jpg",
         width: 2000,
