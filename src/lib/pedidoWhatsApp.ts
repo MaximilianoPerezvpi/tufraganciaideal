@@ -1,4 +1,5 @@
 import type { Producto } from "@/data/productos";
+import type { PerfumeOferta } from "@/data/ofertaEspecial";
 import { linkWhatsApp } from "@/lib/site";
 
 /**
@@ -27,6 +28,15 @@ export function nombreCompleto(p: Producto): string {
 export function linkPedidoProducto(p: Producto): string {
   return linkWhatsApp(
     `¡Hola! Me interesa el ${nombreCompleto(p)} ($${monto(p.precio_uyu)}) que vi en la web. ¿Me podrían confirmar disponibilidad y tiempo de entrega?`,
+  );
+}
+
+/** Pedido de un perfume de la oferta especial (pop-up). */
+export function linkPedidoOferta(p: PerfumeOferta): string {
+  const nombre = `${p.marca} ${p.nombre} ${p.concentracion} ${p.volumen_ml} ml`;
+  const conPrecio = p.precio_uyu !== null ? ` ($${monto(p.precio_uyu)})` : "";
+  return linkWhatsApp(
+    `¡Hola! Quiero el ${nombre}${conPrecio} de la oferta especial que vi en la web. ¿Me podrían confirmar disponibilidad y tiempo de entrega?`,
   );
 }
 

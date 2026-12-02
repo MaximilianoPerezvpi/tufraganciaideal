@@ -6,6 +6,7 @@ import BotonFlotanteWhatsApp from "@/components/BotonFlotanteWhatsApp";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
 import CartDrawer from "@/components/CartDrawer";
+import OfertaEspecial from "@/components/OfertaEspecial";
 import "./globals.css";
 
 /* Fraunces para títulos: serif de contraste alto con "wonk" activado — da el
@@ -105,6 +106,8 @@ export default function RootLayout({
         {/* Montados una sola vez acá (antes se repetían en cada página). */}
         <Footer />
         <BotonFlotanteWhatsApp />
+        {/* Pop-up de oferta especial + botón "Ver oferta" (src/data/ofertaEspecial.ts). */}
+        <OfertaEspecial />
         <Analytics />
 
         {/* Carrito de consulta: una sola instancia para todo el sitio. */}

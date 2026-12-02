@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+const ENFOCABLES =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Modal genérico: overlay + panel centrado, Escape para cerrar, foco al
- * abrir, scroll del body bloqueado. Mismo patrón que ya usa `CartDrawer`
- * (que es un modal lateral); este es el centrado, para Vista Rápida y el
- * formulario de envío.
+ * abrir (atrapado adentro con Tab y devuelto al cerrar), scroll del body
+ * bloqueado sin que la página "salte" por la barra de scroll. Mismo patrón
+ * que ya usa `CartDrawer` (que es un modal lateral); este es el centrado,
+ * para Vista Rápida, el formulario de envío y la oferta especial.
  */
 export default function Modal({
   abierto,
@@ -25,20 +29,46 @@ export default function Modal({
   anchoMaximo?: string;
 }) {
   const botonCerrar = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const sinMovimiento = useReducedMotion();
 
   useEffect(() => {
     if (!abierto) return;
+    const focoPrevio = document.activeElement as HTMLElement | null;
     botonCerrar.current?.focus();
     const alTeclear = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCerrar();
+      if (e.key === "Escape") return onCerrar();
+      if (e.key !== "Tab" || !panel.current) return;
+      // Foco atrapado: Tab en el último vuelve al primero y viceversa.
+      const items = panel.current.querySelectorAll<HTMLElement>(ENFOCABLES);
+      if (items.length === 0) return;
+      const primero = items[0];
+      const ultimo = items[items.length - 1];
+      const activo = document.activeElement;
+      if (e.shiftKey && (activo === primero || !panel.current.contains(activo))) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && (activo === ultimo || !panel.current.contains(activo))) {
+        e.preventDefault();
+        primero.focus();
+      }
     };
     window.addEventListener("keydown", alTeclear);
+    // Compensa el ancho de la barra de scroll (desktop) para que el
+    // contenido de atrás no se corra al bloquear el scroll.
+    const barra = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (barra > 0) document.body.style.paddingRight = `${barra}px`;
     return () => {
       window.removeEventListener("keydown", alTeclear);
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+      focoPrevio?.focus?.();
     };
   }, [abierto, onCerrar]);
+
+  // Con "reducir movimiento" solo hay fundido, sin escala ni desplazamiento.
+  const oculto = sinMovimiento ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 };
 
   return (
     <AnimatePresence>
@@ -55,14 +85,22 @@ export default function Modal({
             aria-hidden
           />
 
-          <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+          {/* Este contenedor tapa al fondo: el clic afuera del panel se
+              detecta acá (target === currentTarget), no en el overlay. */}
+          <div
+            className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) onCerrar();
+            }}
+          >
             <motion.div
+              ref={panel}
               role="dialog"
               aria-modal="true"
               aria-label={etiqueta}
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={oculto}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              exit={oculto}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className={`relative max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-borde bg-carbon ${anchoMaximo}`}
             >
