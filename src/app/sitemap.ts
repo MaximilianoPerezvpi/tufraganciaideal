@@ -29,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: `${BASE_URL}/sobre-nosotros`,
+      lastModified: hoy,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/mayoristas`,
       lastModified: hoy,
       changeFrequency: "monthly",

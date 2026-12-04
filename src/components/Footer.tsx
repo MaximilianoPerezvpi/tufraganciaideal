@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { linkWhatsApp, navegacion, site } from "@/lib/site";
+import { tienda } from "@/data/tienda";
 
 const GARANTIAS = [
   "Perfumes originales y sellados",
@@ -16,7 +17,22 @@ const MEDIOS_PAGO = ["Transferencia bancaria", "Efectivo", "Mercado Pago (link d
 // aparecía en todas las versiones del sitio.
 const AGENCIAS_ENVIO = ["DAC (interior)", "Delivery en Montevideo"];
 
+const DATOS_EMPRESA = [
+  tienda.empresa.razonSocial,
+  tienda.empresa.rut && `RUT ${tienda.empresa.rut}`,
+  tienda.empresa.ubicacion,
+  tienda.empresa.telefono && `Tel. ${tienda.empresa.telefono}`,
+].filter((dato): dato is string => Boolean(dato));
+
+const SEGURIDAD = [
+  { texto: "Sitio con conexión segura (HTTPS)", d: "M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2" },
+  { texto: "La web no pide datos de tarjeta", d: "M3 6h18v12H3zM3 10h18M4 4l16 16" },
+  { texto: "Pagás recién cuando confirmamos tu pedido", d: "M5 12l4 4 10-10" },
+] as const;
+
 const ENLACES_LEGALES = [
+  { href: "/sobre-nosotros", etiqueta: "Sobre nosotros" },
+  { href: "/terminos-y-condiciones#devoluciones", etiqueta: "Cambios y devoluciones" },
   { href: "/terminos-y-condiciones", etiqueta: "Términos y Condiciones" },
   { href: "/politica-de-envios", etiqueta: "Política de Envíos" },
   { href: "/contacto", etiqueta: "Contacto" },
@@ -119,6 +135,15 @@ export default function Footer() {
           <p className="mt-3 text-sm leading-relaxed text-arena">
             Perfumes originales sellados. {site.ciudad}, {site.pais}.
           </p>
+          {/* Datos de empresa (auditoría #17): solo los que el dueño cargue
+              en src/data/tienda.ts. Vacío = no se muestra nada. */}
+          {DATOS_EMPRESA.length > 0 && (
+            <ul className="mt-3 space-y-1 text-micro text-arena">
+              {DATOS_EMPRESA.map((dato) => (
+                <li key={dato}>{dato}</li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div>
@@ -192,6 +217,19 @@ export default function Footer() {
               </span>
             ))}
           </div>
+
+          {/* Seguridad (auditoría #19): solo hechos verificables del sitio. */}
+          <p className="kicker mt-6">Compra segura</p>
+          <ul className="mt-3 flex flex-col gap-2 text-sm text-arena">
+            {SEGURIDAD.map(({ texto, d }) => (
+              <li key={texto} className="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-champan" fill="none" aria-hidden>
+                  <path d={d} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {texto}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
