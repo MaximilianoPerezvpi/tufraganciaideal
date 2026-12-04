@@ -5,6 +5,8 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { linkWhatsApp, navegacion, site } from "@/lib/site";
 import { tienda } from "@/data/tienda";
+import { sorteo } from "@/data/sorteo";
+import { useSorteo } from "@/lib/useSorteo";
 
 const GARANTIAS = [
   "Perfumes originales y sellados",
@@ -109,6 +111,9 @@ function AcordeonFAQ() {
 }
 
 export default function Footer() {
+  const faseSorteo = useSorteo()?.fase;
+  const verSorteo = faseSorteo === "activo" || faseSorteo === "finalizado";
+
   return (
     <footer className="tema-oscuro border-t border-borde bg-carbon">
       <div aria-hidden className="filo-oro h-1.5 w-full" />
@@ -153,6 +158,11 @@ export default function Footer() {
                 {item.etiqueta}
               </a>
             ))}
+            {verSorteo && (
+              <a href="/sorteo" className="text-arena transition-colors hover:text-marfil">
+                {sorteo.nombre}
+              </a>
+            )}
             {ENLACES_LEGALES.map((item) => (
               <a
                 key={item.href}

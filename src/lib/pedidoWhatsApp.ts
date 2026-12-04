@@ -60,6 +60,8 @@ export function linkPerfumeFueraDeCatalogo(termino?: string): string {
 export function linkPedidoCarrito(
   lineas: { producto: Producto; cantidad: number; subtotal: number }[],
   total: number,
+  /** Línea opcional al final (ej. "Participo del Sorteo de Navidad."). */
+  lineaFinal?: string,
 ): string {
   const detalle = lineas
     .map((l) => {
@@ -68,6 +70,6 @@ export function linkPedidoCarrito(
     })
     .join("\n");
   return linkWhatsApp(
-    `¡Hola! Quiero consultar por estos perfumes que vi en la web:\n${detalle}\n\nTotal: $${monto(total)} UYU. ¿Me podrían confirmar disponibilidad y tiempo de entrega?`,
+    `¡Hola! Quiero consultar por estos perfumes que vi en la web:\n${detalle}\n\nTotal: $${monto(total)} UYU. ¿Me podrían confirmar disponibilidad y tiempo de entrega?${lineaFinal ? `\n\n${lineaFinal}` : ""}`,
   );
 }

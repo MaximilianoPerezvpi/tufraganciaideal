@@ -13,6 +13,8 @@ import {
 import { precio } from "@/lib/format";
 import { site } from "@/lib/site";
 import { linkPedidoCarrito } from "@/lib/pedidoWhatsApp";
+import { sorteo } from "@/data/sorteo";
+import { useSorteo } from "@/lib/useSorteo";
 import ImagenProducto from "./ImagenProducto";
 import BotonPedidoWhatsApp from "./BotonPedidoWhatsApp";
 
@@ -31,6 +33,8 @@ export default function CartDrawer() {
 
   const lineas = useLineas();
   const total = useTotal();
+  // Sorteo de Navidad: aviso y línea en el pedido solo durante la promo.
+  const enSorteo = useSorteo()?.fase === "activo";
   const listo = useCarritoListo();
 
   const botonCerrar = useRef<HTMLButtonElement>(null);
@@ -227,8 +231,15 @@ export default function CartDrawer() {
                   envío se confirman por WhatsApp.
                 </p>
 
+                {/* Sorteo de Navidad: solo durante la promo (src/data/sorteo.ts). */}
+                {enSorteo && (
+                  <p className="mt-3 rounded-lg border border-champan/25 bg-carbon px-3 py-2 text-sm text-marfil">
+                    Con esta compra participás del {sorteo.nombre} (1 chance por perfume).
+                  </p>
+                )}
+
                 <BotonPedidoWhatsApp
-                  href={linkPedidoCarrito(lineas, total)}
+                  href={linkPedidoCarrito(lineas, total, enSorteo ? sorteo.lineaPedido : undefined)}
                   origen="carrito"
                   className="mt-4 w-full py-4"
                 >
