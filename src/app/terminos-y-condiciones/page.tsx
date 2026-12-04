@@ -30,6 +30,7 @@ const SECCIONES = [
   },
   {
     titulo: "5. Devoluciones y garantía",
+    id: "devoluciones",
     texto:
       "Comercializamos exclusivamente perfumes 100% originales. Tenés 7 días desde que recibís el pedido para devolver un frasco sin abrir. Si el producto no llega en condiciones, la devolución, incluido el envío, corre por nuestra cuenta.",
   },
@@ -65,7 +66,7 @@ export default function PaginaTerminos() {
 
           <div className="mt-10 flex flex-col gap-8">
             {SECCIONES.map((s) => (
-              <div key={s.titulo}>
+              <div key={s.titulo} id={"id" in s ? s.id : undefined} className="scroll-mt-32">
                 <h2 className="font-display text-[1.15rem] font-light text-marfil">
                   {s.titulo}
                 </h2>

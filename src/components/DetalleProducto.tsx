@@ -14,7 +14,8 @@ import {
   textoProyeccion,
 } from "@/lib/perfume";
 import TarjetaProducto from "./TarjetaProducto";
-import ImagenProducto from "./ImagenProducto";
+import GaleriaProducto from "./GaleriaProducto";
+import { tienda } from "@/data/tienda";
 import BarraIntensidad from "./BarraIntensidad";
 import Estrellas from "./Estrellas";
 import ResenasProducto from "./ResenasProducto";
@@ -82,18 +83,8 @@ export default function DetalleProducto({
       </div>
 
       <section className="marco grid gap-10 py-8 md:py-14 lg:grid-cols-2 lg:gap-16">
-        {/* Imagen principal */}
-        <div className="relative aspect-square overflow-hidden rounded-2xl border border-borde bg-humo">
-          <ImagenProducto
-            producto={producto}
-            prioridad
-            sizes="(max-width: 1024px) 92vw, 46vw"
-            className="object-cover"
-          />
-          <span className="absolute left-4 top-4 rounded-full bg-noche/80 px-3 py-1 text-micro text-vetiver backdrop-blur-sm">
-            100% original sellado
-          </span>
-        </div>
+        {/* Foto(s) con ampliación al tocar (auditoría #24). */}
+        <GaleriaProducto producto={producto} />
 
         {/* Ficha */}
         <div className="flex flex-col">
@@ -115,7 +106,8 @@ export default function DetalleProducto({
             </a>
           )}
 
-          <p className="cifras mt-2 text-sm text-arena">
+          {/* Tamaño bien visible (auditoría #08): formato único por perfume. */}
+          <p className="cifras mt-3 inline-flex self-start rounded-full border border-champan/25 bg-champan/[0.07] px-3.5 py-1 text-sm font-semibold text-champan">
             {producto.concentracion} · {producto.volumen_ml} ml
           </p>
 
@@ -170,6 +162,37 @@ export default function DetalleProducto({
             </BotonPedidoWhatsApp>
             {/* Secundario: para consultar varios perfumes en un solo mensaje. */}
             <BotonAgregarCarrito slug={producto.slug} className="mt-3 h-12 w-full" />
+
+            {/* Envío, devolución y pago junto al botón (auditoría #10 y #16):
+                solo condiciones ya publicadas en el sitio. El costo exacto
+                aparece si se carga en src/data/tienda.ts. */}
+            <ul className="mt-4 space-y-2.5 rounded-xl border border-borde bg-carbon px-4 py-3.5 text-sm leading-snug text-arena">
+              <li className="flex gap-2.5">
+                <IconoInfo d="M3 7h11v9H3zM14 10h4l3 3v3h-7M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
+                <span>
+                  <span className="font-semibold text-marfil">Envío a todo Uruguay.</span>{" "}
+                  {tienda.costoEnvio ||
+                    "El costo depende de tu departamento y te lo confirmamos antes de que pagues."}
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <IconoInfo d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" />
+                <span>
+                  <span className="font-semibold text-marfil">7 días para devolverlo</span>{" "}
+                  sin abrir.{" "}
+                  <Link href="/terminos-y-condiciones#devoluciones" className="text-champan underline underline-offset-4 hover:text-oro-claro">
+                    Ver política
+                  </Link>
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <IconoInfo d="M3 6h18v12H3zM3 10h18M7 15h3" />
+                <span>
+                  <span className="font-semibold text-marfil">Pagás después de confirmar:</span>{" "}
+                  transferencia, efectivo o link de Mercado Pago.
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* Ocasiones recomendadas: calculadas, no son dato del catálogo. */}
@@ -196,12 +219,24 @@ export default function DetalleProducto({
 
           {/* Cómo se compra: la web no cobra, todo se cierra por WhatsApp. */}
           <div className="mt-6 rounded-xl border border-borde bg-carbon p-5 text-sm leading-relaxed text-arena">
-            <h2 className="text-marfil">Cómo se compra</h2>
-            <p className="mt-2">
-              Nos escribís por WhatsApp, te confirmamos disponibilidad y
-              coordinamos la entrega. Pagás por transferencia bancaria, en
-              efectivo cuando corresponda o con un link de Mercado Pago que te
-              enviamos por WhatsApp. Envíos a todo Uruguay.{" "}
+            <h2 className="font-semibold text-marfil">Cómo se compra</h2>
+            {/* Mismo contenido de antes, en pasos (auditoría #07). */}
+            <ol className="mt-3 space-y-2">
+              {[
+                "Nos escribís por WhatsApp.",
+                "Te confirmamos disponibilidad y coordinamos la entrega.",
+                "Pagás por transferencia bancaria, en efectivo cuando corresponda o con un link de Mercado Pago que te enviamos por WhatsApp.",
+              ].map((paso, i) => (
+                <li key={paso} className="flex gap-3">
+                  <span aria-hidden className="cifras flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-champan text-micro font-bold text-noche">
+                    {i + 1}
+                  </span>
+                  <span>{paso}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3">
+              Envíos a todo Uruguay.{" "}
               <Link href="/#envios" className="text-champan underline underline-offset-4 hover:text-oro-claro">
                 Envíos y pagos
               </Link>
@@ -294,7 +329,7 @@ export default function DetalleProducto({
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-4 border-t border-borde bg-carbon/95 px-4 py-3 backdrop-blur-md md:hidden"
+            className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-4 border-t border-borde bg-carbon/95 px-4 py-3 md:hidden"
           >
             <div className="min-w-0">
               <p className="truncate text-micro text-arena">{producto.nombre}</p>
@@ -314,5 +349,14 @@ export default function DetalleProducto({
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+/** Ícono chico de línea para la lista de condiciones junto al botón. */
+function IconoInfo({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-champan" fill="none" aria-hidden>
+      <path d={d} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
