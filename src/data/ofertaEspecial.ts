@@ -38,6 +38,8 @@ export type PerfumeOferta = {
     perfumista?: string;
     familia?: string;
     notas: { salida: string[]; corazon: string[]; fondo: string[] };
+    /** Notas confirmadas cuya capa (salida/corazón/fondo) la fuente no indica. */
+    notasSinNivel?: string[];
     /** Ocasión / momento, solo si una fuente lo dice. */
     perfil?: string;
     duracion?: string;
@@ -66,7 +68,7 @@ export const ofertaEspecial: OfertaEspecial = {
   id: "diseñador-2026-12",
   activa: true,
   etiqueta: "Oferta especial",
-  titulo: "3 fragancias de diseñador",
+  titulo: "6 fragancias de diseñador",
   subtitulo: "Originales y sellados. Pedilos por WhatsApp y te lo enviamos a todo Uruguay.",
   // fechaFin: "2026-12-31",
   // 30 s (auditoría #25): antes eran 4 s. También abre al 2.º scroll.
@@ -78,7 +80,7 @@ export const ofertaEspecial: OfertaEspecial = {
       nombre: "Stronger With You Powerfully",
       concentracion: "EDP",
       volumen_ml: 100,
-      precio_uyu: 4590,
+      precio_uyu: 4490,
       imagen: {
         src: "/ofertas/swy.webp",
         width: 1000,
@@ -142,7 +144,7 @@ export const ofertaEspecial: OfertaEspecial = {
       nombre: "212 Men NYC Parfum",
       concentracion: "EDP",
       volumen_ml: 100,
-      precio_uyu: 4990,
+      precio_uyu: 5500,
       imagen: {
         src: "/ofertas/212-men-nyc.jpg",
         width: 2000,
@@ -166,6 +168,95 @@ export const ofertaEspecial: OfertaEspecial = {
         "https://www.carolinaherrera.com/fr/en/p-fragrance/212-men-parfum",
         "https://www.carolinaherrera.com/uk/en/editorial/fragrance-212-men-parfum",
         "https://www.neo2.com/?p=712673",
+      ],
+    },
+    {
+      id: "oferta-ysl-black-opium-glitter",
+      marca: "Yves Saint Laurent",
+      nombre: "Black Opium Glitter",
+      concentracion: "EDP",
+      volumen_ml: 90,
+      precio_uyu: 5000,
+      imagen: {
+        src: "/ofertas/black-opium-glitter.webp",
+        width: 1000,
+        height: 712,
+        alt: "Frasco plateado con brillos de Yves Saint Laurent Black Opium Eau de Parfum Glitter junto a su caja plateada",
+      },
+      notasClave: ["Café negro", "Flor de azahar", "Almizcle marshmallow"],
+      frase: "El Black Opium de siempre con un giro goloso: café, flor de azahar y almizcle tipo marshmallow.",
+      ficha: {
+        lanzamiento: 2024,
+        notas: {
+          salida: ["Pera", "Mandarina verde", "Limón"],
+          corazon: ["Flor de azahar"],
+          fondo: ["Almizcle marshmallow", "Café negro", "Vainilla bourbon", "Pachulí"],
+        },
+        perfil: "Para la noche (según la marca)",
+      },
+      fuentes: [
+        "https://www.yslbeauty.com/int/fragrance/feminine-fragrance/black-opium/black-opium-eau-de-parfum-glitter/WW-51333YSL.html",
+        "https://www.theperfumeshop.com/yves-saint-laurent/black-opium-glitter/eau-de-parfum-spray/p/33430EDPJU",
+        "https://www.selfridges.com/GB/en/product/yves-saint-laurentblack-opium-glitter-eau-de-parfum-50ml_R04430494",
+        "https://www.tendance-parfums.com/en/black-opium-glitter.html",
+      ],
+    },
+    {
+      id: "oferta-jpg-scandal-pour-homme-absolu",
+      marca: "Jean Paul Gaultier",
+      nombre: "Scandal Absolu",
+      concentracion: "Parfum Concentré",
+      volumen_ml: 100,
+      precio_uyu: 6000,
+      imagen: {
+        src: "/ofertas/scandal-absolu.webp",
+        width: 474,
+        height: 474,
+        alt: "Frasco dorado de Jean Paul Gaultier Scandal Pour Homme Absolu Parfum Concentré con tapa en forma de corona, junto a su caja roja",
+      },
+      notasClave: ["Castaña", "Sándalo", "Ciruela mirabel"],
+      frase: "La versión más intensa de Scandal para él: castaña golosa, sándalo y ciruela mirabel.",
+      ficha: {
+        familia: "Amaderada gourmand",
+        // La marca nombra las tres notas sin asignarles capa; solo describe
+        // la ciruela mirabel "en el corazón".
+        notas: { salida: [], corazon: ["Ciruela mirabel"], fondo: [] },
+        notasSinNivel: ["Castaña", "Sándalo"],
+        perfil: "Para la noche (según la marca)",
+      },
+      fuentes: [
+        "https://www.jeanpaulgaultier.com/uk/en/fragrances/range-scandal-pour-homme/scandal-pour-homme-absolu-parfum-concentre",
+      ],
+    },
+    {
+      id: "oferta-carolina-herrera-bad-boy-le-parfum",
+      marca: "Carolina Herrera",
+      nombre: "Bad Boy Le Parfum",
+      concentracion: "EDP",
+      volumen_ml: 50,
+      precio_uyu: 3700,
+      imagen: {
+        src: "/ofertas/bad-boy-le-parfum.webp",
+        width: 700,
+        height: 700,
+        alt: "Frasco negro mate con forma de rayo de Carolina Herrera Bad Boy Le Parfum junto a su caja negra y dorada",
+      },
+      notasClave: ["Pomelo", "Pimienta negra", "Cuero"],
+      frase: "El Bad Boy más intenso: pomelo, pimienta negra y cuero, pensado para la noche.",
+      ficha: {
+        lanzamiento: 2021,
+        familia: "Aromática amaderada ambarada",
+        notas: {
+          salida: ["Acorde de cáñamo", "Pomelo"],
+          corazon: ["Salvia", "Geranio", "Pimienta negra"],
+          fondo: ["Cuero", "Vetiver"],
+        },
+        perfil: "Para la noche (según la marca)",
+      },
+      fuentes: [
+        "https://www.carolinaherrera.com/br/en/p-fragrance/badboy-leparfum",
+        "https://www.parfumo.com/Perfumes/Carolina_Herrera/bad-boy-le-parfum",
+        "https://www.boots.com/carolina-herrera-bad-boy",
       ],
     },
   ],
