@@ -45,9 +45,8 @@ export const sorteo: Sorteo = {
   },
   inicio: "2026-12-05",
   fin: "2026-12-18",
-  // ⚠️ Sin confirmar: el flyer dice "Sorteo: 20 de diciembre". Cargá "2026-12-20"
-  // (u otra) cuando lo confirmes y aparece en la web.
-  fechaSorteo: "",
+  // Confirmado por el dueño (2026-12-04).
+  fechaSorteo: "2026-12-20",
   anuncioGanador: "",
   mensajeWhatsApp: "¡Hola! Quiero participar del Sorteo de Navidad.",
   lineaPedido: "Participo del Sorteo de Navidad.",
