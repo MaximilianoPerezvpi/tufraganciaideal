@@ -6,6 +6,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { linkWhatsApp, navegacion } from "@/lib/site";
 import BotonCarrito from "./BotonCarrito";
+import { sorteo } from "@/data/sorteo";
+import { useSorteo } from "@/lib/useSorteo";
+
+const montoSorteo = new Intl.NumberFormat("es-UY").format(sorteo.premio.monto);
 import SearchBar from "./SearchBar";
 
 /**
@@ -17,6 +21,7 @@ import SearchBar from "./SearchBar";
  */
 export default function Header() {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const sorteoActivo = useSorteo()?.fase === "activo";
 
   // Bloquea el scroll del body cuando el menú mobile está abierto.
   useEffect(() => {
@@ -30,13 +35,22 @@ export default function Header() {
     <header className="tema-oscuro fixed inset-x-0 top-0 z-50">
       {/* Franja de anuncio: fija, siempre sólida (no se pone vidrio al scrollear). */}
       <div className="franjas flex h-8 items-center justify-center bg-noche px-4 text-center">
-        {/* En celular, versión corta: la larga ocupaba 3 líneas y se cortaba. */}
-        <p className="kicker truncate text-[0.68rem]">
-          ✨ Envíos a todo Uruguay
-          <span className="hidden sm:inline">
-            {" "}· 100% Originales Sellados · Pedidos por WhatsApp
-          </span>
-        </p>
+        {sorteoActivo ? (
+          // Sorteo de Navidad (src/data/sorteo.ts): solo durante la promo.
+          // Misma altura que la franja de siempre: no empuja el contenido.
+          <Link href="/sorteo" className="kicker truncate text-[0.68rem] underline-offset-4 hover:underline">
+            {sorteo.nombre}: comprá un perfume y participá por ${montoSorteo}
+            <span className="hidden md:inline"> · Envíos a todo Uruguay</span> →
+          </Link>
+        ) : (
+          /* En celular, versión corta: la larga ocupaba 3 líneas y se cortaba. */
+          <p className="kicker truncate text-[0.68rem]">
+            ✨ Envíos a todo Uruguay
+            <span className="hidden sm:inline">
+              {" "}· 100% Originales Sellados · Pedidos por WhatsApp
+            </span>
+          </p>
+        )}
       </div>
 
       <div className="vidrio">

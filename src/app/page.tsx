@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import SorteoNavidad from "@/components/SorteoNavidad";
 import SeleccionDestacada from "@/components/SeleccionDestacada";
 import ExploraCategorias from "@/components/ExploraCategorias";
 import AsesorOlfativo from "@/components/AsesorOlfativo";
@@ -28,6 +29,8 @@ export default function Home() {
       <Header />
       <main id="contenido">
         <Hero />
+        {/* Solo durante el Sorteo de Navidad (src/data/sorteo.ts). */}
+        <SorteoNavidad />
         <SeleccionDestacada />
         <ExploraCategorias />
         <AsesorOlfativo />
