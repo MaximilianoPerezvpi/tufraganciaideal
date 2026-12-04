@@ -65,7 +65,7 @@ export default function Header() {
 
           {/* Menú completo solo desde xl: entre 768 y 1280 px no entraba
               (WhatsApp y Carrito quedaban fuera de pantalla). */}
-          <nav aria-label="Principal" className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-4 whitespace-nowrap xl:flex 2xl:gap-6">
             {navegacion.map((item) => (
               <Link
                 key={item.href}

@@ -73,7 +73,7 @@ export default function SearchBar() {
           value={query}
           onChange={setQuery}
           placeholder="Buscar perfume o marca..."
-          className="w-56 lg:w-64"
+          className="w-56 lg:w-64 xl:w-48 2xl:w-64"
         />
       </div>
 

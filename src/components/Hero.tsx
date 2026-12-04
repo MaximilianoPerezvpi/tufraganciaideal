@@ -3,8 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
-import { Headset, MessageCircle, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Gift, Headset, MessageCircle, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { linkWhatsApp } from "@/lib/site";
+import { ofertaEspecial, ofertaVigente } from "@/data/ofertaEspecial";
+import { EVENTO_ABRIR_OFERTA } from "./OfertaEspecial";
 
 /**
  * Hero. Entrada escalonada con Framer Motion: badge, título, subtítulo,
@@ -32,6 +35,11 @@ const PUNTOS_DE_CONFIANZA = [
 ] as const;
 
 export default function Hero() {
+  // La vigencia de la oferta se evalúa en el navegador (igual que el pop-up):
+  // así una página cacheada no muestra una oferta vencida.
+  const [hayOferta, setHayOferta] = useState(false);
+  useEffect(() => setHayOferta(ofertaVigente(ofertaEspecial)), []);
+
   return (
     <section
       id="inicio"
@@ -60,7 +68,7 @@ export default function Hero() {
         <div className="max-w-[36rem]">
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/60 px-4 py-2 text-sm font-medium text-champan backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/60 px-4 py-2 text-sm font-medium text-champan"
           >
             <Sparkles className="h-4 w-4" aria-hidden />
             Perfumería Árabe &amp; Diseñador en Uruguay
@@ -70,10 +78,14 @@ export default function Hero() {
             variants={item}
             className="mt-6 font-display text-[length:var(--text-hero)] leading-[0.95] text-marfil"
           >
-            <span className="text-marfil">
-              Elegancia que deja huella
-            </span>
+            Perfumes originales y sellados
           </motion.h1>
+          <motion.p
+            variants={item}
+            className="mt-3 font-display text-[length:var(--text-medio)] leading-tight text-champan sm:text-[1.6rem]"
+          >
+            Elegancia que deja huella
+          </motion.p>
 
           <motion.p
             variants={item}
@@ -99,12 +111,28 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               data-wa-origen="hero"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-vetiver bg-carbon/60 px-8 py-4 text-center font-semibold text-marfil backdrop-blur-md transition-colors hover:bg-vetiver hover:text-noche"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-vetiver bg-carbon/60 px-8 py-4 text-center font-semibold text-marfil transition-colors hover:bg-vetiver hover:text-noche"
             >
               <MessageCircle className="h-4 w-4" aria-hidden />
               Asesoría por WhatsApp
             </a>
           </motion.div>
+
+          {/* Oferta vigente (auditoría #05): abre el mismo pop-up de
+              src/data/ofertaEspecial.ts, con su texto, sin duplicar datos. */}
+          {hayOferta && (
+            <motion.div variants={item} className="mt-5">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(EVENTO_ABRIR_OFERTA))}
+                className="inline-flex items-center gap-2 rounded-full bg-champan/10 px-4 py-2 text-sm font-semibold text-champan transition-colors hover:bg-champan hover:text-noche"
+              >
+                <Gift className="h-4 w-4 shrink-0" aria-hidden />
+                {ofertaEspecial.etiqueta}: {ofertaEspecial.titulo}
+                <span aria-hidden>→</span>
+              </button>
+            </motion.div>
+          )}
 
           {/* Puntos de confianza: las objeciones que frenan una compra de
               perfumería online, resueltas de un vistazo. */}

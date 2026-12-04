@@ -41,6 +41,9 @@ export function linkWhatsApp(mensaje: string): string {
 // "Inicio" no va: el logo ya lleva al home, y así entra "Mayoristas".
 export const navegacion = [
   { href: "/catalogo", etiqueta: "Catálogo" },
+  // Categorías a la vista (auditoría #02): sin tener que entrar al catálogo.
+  { href: "/perfumes-arabes", etiqueta: "Árabes" },
+  { href: "/perfumes-de-disenador", etiqueta: "Diseñador" },
   { href: "/mayoristas", etiqueta: "Mayoristas" },
   { href: "/#originales", etiqueta: "Originales" },
   { href: "/#envios", etiqueta: "Envíos y pagos" },
