@@ -35,7 +35,7 @@ export default function Originales() {
   return (
     <section
       id="originales"
-      className="scroll-mt-24 border-y border-borde bg-carbon py-20 md:py-28"
+      className="scroll-mt-24 border-y border-borde bg-noche py-20 md:py-28"
     >
       <div className="marco">
         <div className="max-w-[52ch]">

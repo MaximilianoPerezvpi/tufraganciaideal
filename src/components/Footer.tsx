@@ -99,11 +99,11 @@ function AcordeonFAQ() {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-borde bg-carbon">
+    <footer className="tema-oscuro border-t border-borde bg-carbon">
       <div aria-hidden className="filo-oro h-1.5 w-full" />
 
       {/* Fila principal: 4 columnas (logo, enlaces, redes, medios de pago). */}
-      <div className="marco grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div className="marco grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div className="max-w-[28ch]">
           <Image
             src="/marca/logo-tufraganciaideal.png"
@@ -111,7 +111,7 @@ export default function Footer() {
             width={252}
             height={252}
             sizes="80px"
-            className="mb-4 h-20 w-20 rounded-full"
+            className="mb-4 h-16 w-16 rounded-full"
           />
           <p className="font-display text-[1.6rem] leading-none text-marfil">
             TuFragancia<span className="ml-1.5 italic text-champan">Ideal</span>
@@ -196,7 +196,7 @@ export default function Footer() {
       </div>
 
       {/* Fila secundaria: garantías, agencias de envío y FAQ. */}
-      <div className="marco grid gap-10 border-t border-borde py-12 md:grid-cols-3 md:gap-8">
+      <div className="marco grid gap-10 border-t border-borde py-10 md:grid-cols-3 md:gap-8">
         <div className="flex flex-col gap-8">
           <div>
             <p className="kicker">100% perfumes originales</p>
@@ -233,7 +233,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="marco border-t border-borde py-6">
+      <div className="marco border-t border-borde py-5">
         <p className="text-micro text-arena">
           © {new Date().getFullYear()} {site.nombre}. Vendemos frascos
           originales sellados; no somos distribuidores oficiales de las marcas

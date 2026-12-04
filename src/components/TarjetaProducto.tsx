@@ -38,7 +38,7 @@ export default function TarjetaProducto({
     {/* Sin `layout`: medir 24 tarjetas en cada render bloqueaba el hilo
         principal en celulares; el reacomodo lo anima el contenedor. */}
     <motion.article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl bg-carbon transition-all duration-300 hover:-translate-y-1 hover:glow-oro ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(20,51,116,0.06)] transition-all duration-300 hover:-translate-y-1 hover:glow-oro ${
         producto.destacado
           ? "border border-champan/35"
           : "border border-borde hover:border-oro-vivo/40"

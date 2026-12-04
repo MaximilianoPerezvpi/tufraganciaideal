@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   SISTEMA DE DISEÑO — TuFraganciaIdeal (identidad azul, dic. 2026)
+   SISTEMA DE DISEÑO — TuFraganciaIdeal (identidad azul, dic. 2026;
+   base BLANCA con azul de acento)
    Tailwind v4: todo lo que va en @theme se convierte en utilidad.
    Cambiás un hex acá y cambia toda la web. No toques colores sueltos
    en los componentes.
@@ -16,30 +17,38 @@
    ────────────────────────────────────────────────────────────── */
 @theme {
   /* ── 1) Paleta de marca ─────────────────────────────────────── */
-  --color-brand-navy: #143374; /* azul del logo / guía — fondo principal */
-  --color-brand-navy-deep: #0e2a60; /* derivado: header, footer, tarjetas */
+  --color-brand-navy: #143374; /* azul del logo / guía — títulos, CTA, header */
+  --color-brand-navy-deep: #0e2a60; /* derivado: texto principal, footer */
   --color-brand-stripe: #203d7b; /* franja diagonal (guía de marca) */
-  --color-brand-line: #3f619f; /* derivado: bordes y divisores */
-  --color-brand-sky: #cfdcf5; /* celeste (anillo del logo) — acento */
+  --color-brand-line: #3f619f; /* derivado: bordes sobre azul */
+  --color-brand-line-light: #dce5f3; /* derivado: bordes finos sobre blanco */
+  --color-brand-line-strong: #7488b4; /* derivado: borde de campos de formulario (≥3:1) */
+  --color-brand-sky: #cfdcf5; /* celeste (anillo del logo) */
   --color-brand-sky-light: #e2ebfa; /* celeste claro (guía) */
+  --color-brand-sky-soft: #f3f7fd; /* derivado: celeste MUY suave, fondo alterno */
   --color-brand-white: #ffffff;
+  --color-brand-slate: #4a5878; /* derivado: texto secundario sobre blanco */
   --color-brand-mist: #b4c6ea; /* derivado: texto secundario sobre azul */
   --color-brand-accent: #7fa6ee; /* derivado: brillos y bordes de hover */
-  --color-brand-whatsapp: #25d366; /* verde WhatsApp: SOLO botones de WhatsApp y "original" */
+  --color-brand-whatsapp: #25d366; /* verde WhatsApp: sobre azul (con ícono/texto azul) */
+  --color-brand-whatsapp-dark: #15803d; /* verde WhatsApp para fondo blanco (texto blanco AA) */
 
-  /* ── 2) Alias semánticos (no renombrar: los usan los componentes) ── */
-  --color-noche: var(--color-brand-navy); /* fondo de página */
-  --color-carbon: var(--color-brand-navy-deep); /* superficies: tarjetas, footer */
-  --color-humo: var(--color-brand-sky-light); /* fondo de fotos de producto */
-  --color-borde: var(--color-brand-line);
+  /* ── 2) Alias semánticos — TEMA CLARO (base del sitio) ─────────
+     No renombrar: los usan los componentes. El tema oscuro (header,
+     footer, botón flotante) los redefine con la clase .tema-oscuro. */
+  --color-noche: var(--color-brand-white); /* fondo de página */
+  --color-carbon: var(--color-brand-sky-soft); /* superficies y secciones alternas */
+  --color-humo: var(--color-brand-white); /* fondo de fotos de producto */
+  --color-borde: var(--color-brand-line-light);
+  --color-campo: var(--color-brand-line-strong); /* borde de inputs/selects (≥3:1) */
 
-  --color-champan: var(--color-brand-sky); /* acento: precios, kicker, CTA */
-  --color-oro-claro: var(--color-brand-white); /* hover de acentos */
+  --color-champan: var(--color-brand-navy); /* acento: precios, kicker, CTA */
+  --color-oro-claro: var(--color-brand-stripe); /* hover de acentos */
   --color-oro-vivo: var(--color-brand-accent); /* brillo de tarjetas */
-  --color-vetiver: var(--color-brand-whatsapp); /* WhatsApp + "original verificado" */
+  --color-vetiver: var(--color-brand-whatsapp-dark); /* WhatsApp + "original verificado" */
 
-  --color-marfil: var(--color-brand-white); /* texto principal */
-  --color-arena: var(--color-brand-mist); /* texto secundario */
+  --color-marfil: var(--color-brand-navy-deep); /* texto principal */
+  --color-arena: var(--color-brand-slate); /* texto secundario */
 
   /* Tipografías (las inyecta next/font desde layout.tsx).
      Títulos: Anton (condensada, gruesa, en MAYÚSCULAS). Cuerpo: DM Sans. */
@@ -62,6 +71,23 @@ html {
   /* Barra de anuncio (32px) + header (72px): evita que las anclas queden tapadas. */
   scroll-padding-top: 6.7rem;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Marco de marca en azul (header, footer, botón flotante): redefine los
+   alias para que las mismas clases se vean claras sobre azul. */
+.tema-oscuro {
+  --color-noche: var(--color-brand-navy);
+  --color-carbon: var(--color-brand-navy-deep);
+  --color-humo: var(--color-brand-sky-light);
+  --color-borde: var(--color-brand-line);
+  --color-campo: #6a8dcc;
+  --color-champan: var(--color-brand-sky);
+  --color-oro-claro: var(--color-brand-white);
+  --color-oro-vivo: var(--color-brand-accent);
+  --color-vetiver: var(--color-brand-whatsapp);
+  --color-marfil: var(--color-brand-white);
+  --color-arena: var(--color-brand-mist);
+  color: var(--color-marfil);
 }
 
 body {
@@ -95,14 +121,14 @@ body {
 
 /* Foco visible y coherente en todo el sitio (accesibilidad de teclado). */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-brand-sky);
+  outline: 2px solid var(--color-champan);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
   background: var(--color-brand-sky);
-  color: var(--color-brand-navy);
+  color: var(--color-brand-navy-deep);
 }
 
 /* ── Utilidades propias ───────────────────────────────────────── */
@@ -127,13 +153,18 @@ body {
   );
 }
 
-/* Versión sutil de las franjas, para fondos de tarjetas y secciones. */
-@utility franjas-suaves {
+/* Franja de acento: UNA banda fina de diagonales azules en el borde
+   superior del bloque (sobre blanco o celeste suave). Se combina con
+   cualquier bg-*: solo pinta los primeros 6px. */
+@utility franja-top {
   background-image: repeating-linear-gradient(
     135deg,
-    color-mix(in oklab, var(--color-brand-stripe) 70%, transparent) 0 18px,
-    transparent 18px 36px
+    var(--color-brand-navy) 0 5px,
+    transparent 5px 12px
   );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: top left;
 }
 
 /* Separador de marca: banda fina de franjas celestes sobre azul (antes era
@@ -155,13 +186,13 @@ body {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-brand-sky);
+  color: var(--color-champan);
 }
 
 /* Brillo de tarjeta al hover: un halo celeste apenas visible (usar con
    `hover:glow-oro` + `transition-shadow`). Sin sombras exageradas. */
 @utility glow-oro {
-  box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--color-brand-accent) 70%, transparent);
+  box-shadow: 0 12px 28px -16px color-mix(in oklab, var(--color-brand-navy) 45%, transparent);
 }
 
 /* Contenedor único del sitio. */

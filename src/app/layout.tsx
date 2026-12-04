@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#143374",
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 /* Datos estructurados: le dicen a Google que esto es una tienda real con

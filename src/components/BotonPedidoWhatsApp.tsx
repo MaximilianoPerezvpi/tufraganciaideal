@@ -30,7 +30,7 @@ export default function BotonPedidoWhatsApp({
       rel="noopener noreferrer"
       data-wa-origen={origen}
       data-wa-slug={slug}
-      className={`flex items-center justify-center gap-2 rounded-full bg-vetiver font-semibold text-noche shadow-[0_6px_18px_-8px_var(--color-brand-whatsapp)] transition-colors hover:bg-vetiver/85 ${className}`}
+      className={`flex items-center justify-center gap-2 rounded-full bg-vetiver font-semibold text-noche shadow-[0_8px_18px_-10px_var(--color-vetiver)] transition-colors hover:bg-vetiver/85 ${className}`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 fill-current" aria-hidden>
         <path d="M17.47 14.38c-.29-.15-1.7-.84-1.96-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.48.1-.2.05-.37-.02-.51-.08-.15-.65-1.58-.9-2.16-.24-.58-.48-.5-.65-.5-.17 0-.37-.02-.56-.02-.2 0-.51.07-.78.37-.26.29-1.02 1-1.02 2.42 0 1.43 1.04 2.82 1.19 3.01.15.2 2.05 3.13 4.96 4.39.7.3 1.24.48 1.66.62.7.22 1.34.19 1.84.11.56-.08 1.7-.7 1.94-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.19-.55-.34z" />

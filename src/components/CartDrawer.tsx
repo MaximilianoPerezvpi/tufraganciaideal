@@ -61,7 +61,7 @@ export default function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={cerrar}
-            className="fixed inset-0 z-[60] bg-noche/70 backdrop-blur-[2px]"
+            className="fixed inset-0 z-[60] bg-brand-navy-deep/45 backdrop-blur-[2px]"
             aria-hidden
           />
 
@@ -74,7 +74,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 36 }}
-            className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-md flex-col border-l border-borde bg-carbon"
+            className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-md flex-col border-l border-borde bg-noche"
           >
             <header className="flex items-center justify-between border-b border-borde px-6 py-5">
               <h2 className="font-display text-[1.4rem] text-marfil">

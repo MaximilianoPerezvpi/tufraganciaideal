@@ -37,8 +37,8 @@ export default function Hero() {
       id="inicio"
       className="relative flex min-h-[88vh] items-center overflow-hidden pt-[104px]"
     >
-      {/* Fondo: frasco YSL MYSLF L'Absolu + degradé azul de marca encima
-          para que el texto siempre tenga contraste. */}
+      {/* Fondo: frasco YSL MYSLF L'Absolu + velo blanco encima para que
+          el texto azul siempre tenga contraste. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center">
         <Image
           src="/hero-bg.png"
@@ -48,7 +48,7 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-noche via-noche/90 to-noche/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-noche via-noche/95 to-noche/75" />
       </div>
 
       <motion.div

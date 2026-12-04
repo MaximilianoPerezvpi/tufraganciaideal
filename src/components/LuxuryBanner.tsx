@@ -3,12 +3,12 @@ import { ShieldCheck } from "lucide-react";
 
 /**
  * Banner editorial a mitad de la home: primer plano del relieve YSL como
- * fondo, con overlay azul y franjas de marca para que el sello de garantía se lea
+ * fondo, con velo celeste suave y una franja de marca para que el sello de garantía se lea
  * como un certificado, no como una foto de producto más.
  */
 export default function LuxuryBanner() {
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="franja-top relative overflow-hidden py-24 md:py-32">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
           src="/luxury-banner.png"
@@ -17,7 +17,7 @@ export default function LuxuryBanner() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="franjas-suaves absolute inset-0 bg-noche/90" />
+        <div className="absolute inset-0 bg-carbon/[0.94]" />
       </div>
 
       <div className="marco relative z-10 flex flex-col items-center text-center">

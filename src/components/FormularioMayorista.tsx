@@ -5,7 +5,7 @@ import { linkWhatsApp } from "@/lib/site";
 import { trackContactoWhatsApp } from "@/lib/analytics";
 
 const CAMPO =
-  "w-full rounded-xl border border-borde bg-noche px-4 py-3 text-sm text-marfil placeholder:text-arena/60 focus:border-champan focus:outline-none";
+  "w-full rounded-xl border border-campo bg-noche px-4 py-3 text-sm text-marfil placeholder:text-arena/85 focus:border-champan focus:outline-none";
 
 const TIPOS = [
   "Nuevo revendedor",

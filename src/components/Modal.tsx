@@ -81,7 +81,7 @@ export default function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onCerrar}
-            className="fixed inset-0 z-[80] bg-noche/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] bg-brand-navy-deep/45 backdrop-blur-sm"
             aria-hidden
           />
 
@@ -102,7 +102,7 @@ export default function Modal({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={oculto}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`relative max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-borde bg-carbon ${anchoMaximo}`}
+              className={`relative max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-borde bg-noche shadow-[0_24px_60px_-20px_rgba(14,42,96,0.45)] ${anchoMaximo}`}
             >
               <button
                 ref={botonCerrar}

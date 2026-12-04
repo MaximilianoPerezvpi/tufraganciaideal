@@ -83,7 +83,7 @@ const MARCAS = Array.from(new Set(productos.map((p) => p.casa))).sort((a, b) =>
 
 /** Clase compartida por los tres controles del toolbar (selects e input). */
 const CONTROL =
-  "h-11 rounded-full border border-borde bg-carbon px-4 text-sm text-marfil outline-none transition-colors focus-visible:border-champan hover:border-arena";
+  "h-11 rounded-full border border-campo bg-noche px-4 text-sm text-marfil outline-none transition-colors focus-visible:border-champan hover:border-arena";
 
 type CatalogoProps = {
   /** Estado inicial de cada filtro. Los pasa `src/app/catalogo/page.tsx`

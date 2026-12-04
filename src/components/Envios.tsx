@@ -50,7 +50,7 @@ const ENVIOS = [
 
 export default function Envios() {
   return (
-    <section id="envios" className="scroll-mt-24 py-20 md:py-28">
+    <section id="envios" className="scroll-mt-24 bg-carbon py-20 md:py-28">
       <div className="marco grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <p className="kicker">Envíos y pagos</p>

@@ -27,7 +27,7 @@ export default function Header() {
   }, [menuAbierto]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="tema-oscuro fixed inset-x-0 top-0 z-50">
       {/* Franja de anuncio: fija, siempre sólida (no se pone vidrio al scrollear). */}
       <div className="franjas flex h-8 items-center justify-center bg-noche px-4 text-center">
         {/* En celular, versión corta: la larga ocupaba 3 líneas y se cortaba. */}

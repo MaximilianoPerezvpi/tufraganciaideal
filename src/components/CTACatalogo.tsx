@@ -8,7 +8,7 @@ export default function CTACatalogo() {
   return (
     <section className="py-20 md:py-28">
       <div className="marco">
-        <div className="franjas-suaves relative overflow-hidden rounded-2xl border border-champan/30 bg-carbon px-6 py-16 text-center sm:px-12">
+        <div className="franja-top relative overflow-hidden rounded-2xl border border-borde bg-carbon px-6 py-16 text-center sm:px-12">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-oro-vivo/15 blur-[110px]"

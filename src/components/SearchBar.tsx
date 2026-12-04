@@ -166,7 +166,7 @@ function CampoBusqueda({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label="Buscar perfume o marca"
-        className="w-full rounded-full border border-borde bg-noche/60 py-2 pl-9 pr-3 text-sm text-marfil placeholder:text-arena/70 outline-none transition-colors focus:border-champan"
+        className="w-full rounded-full border border-campo bg-noche/60 py-2 pl-9 pr-3 text-sm text-marfil placeholder:text-arena/85 outline-none transition-colors focus:border-champan"
       />
     </div>
   );
