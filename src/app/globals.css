@@ -133,12 +133,10 @@ body {
 
 /* ── Utilidades propias ───────────────────────────────────────── */
 
-/* Superficie del header: azul profundo casi opaco, con un leve blur para
-   lo que pasa por debajo al scrollear. */
+/* Superficie del header: azul profundo sólido (sin backdrop-filter: el
+   blur permanente costaba pintado en celulares — auditoría #21). */
 @utility vidrio {
-  background-color: color-mix(in oklab, var(--color-brand-navy-deep) 94%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-brand-navy-deep);
   border-bottom: 1px solid color-mix(in oklab, var(--color-brand-line) 70%, transparent);
 }
 

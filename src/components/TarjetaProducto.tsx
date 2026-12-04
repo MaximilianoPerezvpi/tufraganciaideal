@@ -61,7 +61,7 @@ export default function TarjetaProducto({
           />
 
           {/* Badge de originalidad: verde, el mismo en todo el sitio. */}
-          <span className="absolute left-3 top-3 rounded-full bg-carbon/90 px-3 py-1 text-micro font-semibold text-vetiver backdrop-blur-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-carbon/90 px-3 py-1 text-micro font-semibold text-vetiver">
             100% original sellado
           </span>
 
@@ -77,7 +77,7 @@ export default function TarjetaProducto({
         <button
           type="button"
           onClick={() => setVistaRapidaAbierta(true)}
-          className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 scale-95 rounded-full border border-marfil/30 bg-noche/85 px-5 py-2.5 text-micro text-marfil opacity-0 backdrop-blur-sm transition-all duration-200 hover:border-champan hover:text-champan group-hover:scale-100 group-hover:opacity-100"
+          className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 scale-95 rounded-full border border-marfil/30 bg-noche/85 px-5 py-2.5 text-micro text-marfil opacity-0 transition-all duration-200 hover:border-champan hover:text-champan group-hover:scale-100 group-hover:opacity-100"
         >
           Vista rápida
         </button>

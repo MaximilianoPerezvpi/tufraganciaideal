@@ -21,7 +21,7 @@ export default function LuxuryBanner() {
       </div>
 
       <div className="marco relative z-10 flex flex-col items-center text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/70 px-4 py-2 text-micro font-bold tracking-[0.15em] text-champan backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/70 px-4 py-2 text-micro font-bold tracking-[0.15em] text-champan">
           <ShieldCheck className="h-4 w-4" aria-hidden />
           100% ORIGINALES SELLADOS
         </span>
