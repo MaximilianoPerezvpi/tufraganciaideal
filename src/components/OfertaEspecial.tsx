@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import LanzadorOferta from "./LanzadorOferta";
 import { useCallback, useEffect, useState } from "react";
 import { ofertaEspecial, ofertaVigente } from "@/data/ofertaEspecial";
 
@@ -114,25 +115,14 @@ export default function OfertaEspecial() {
 
   return (
     <>
-      {/* Botón fijo para reabrir: abajo a la izquierda (el de WhatsApp
-          está a la derecha). Misma altura que el flotante en mobile. */}
-      <button
-        type="button"
-        onClick={abrir}
-        aria-haspopup="dialog"
-        className="fixed bottom-24 left-4 z-40 flex items-center gap-2 rounded-full border border-champan/40 bg-carbon/90 px-4 py-2.5 text-sm text-champan shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)] transition-colors hover:border-champan hover:text-oro-claro md:bottom-6 md:left-6"
-      >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
-          <path
-            d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        Ver oferta
-      </button>
+      {/* Botón fijo para (re)abrir el pop-up: abajo a la izquierda (el de
+          WhatsApp está a la derecha). Se oculta con el pop-up abierto. */}
+      <LanzadorOferta
+        visible={!abierto}
+        cantidad={oferta.perfumes.length}
+        titulo={oferta.titulo}
+        onAbrir={abrir}
+      />
 
       {montado && <OfertaModal oferta={oferta} abierto={abierto} onCerrar={cerrar} />}
     </>
