@@ -12,12 +12,12 @@ const SECCIONES = [
   {
     titulo: "Agencias de envío",
     texto:
-      "Enviamos a todo el país por agencia (DAC u otra, según tu localidad). En Montevideo también podés recibirlo por delivery. Lo acordamos por WhatsApp al confirmar el pedido.",
+      "Enviamos a todo el país por agencia (DAC u otra, según tu localidad). Lo acordamos por WhatsApp al confirmar el pedido.",
   },
   {
     titulo: "Tiempos de entrega",
     texto:
-      "El tiempo de entrega de cada perfume te lo confirmamos por WhatsApp antes de cerrar el pedido. Una vez despachado: en Montevideo, alrededor de 24 horas por delivery; en el interior, entre 24 y 72 horas hábiles, según la localidad y la agencia.",
+      "El tiempo de entrega de cada perfume te lo confirmamos por WhatsApp antes de cerrar el pedido. Una vez despachado, por agencia: entre 24 y 72 horas hábiles, según la localidad y la agencia.",
   },
   {
     titulo: "Costo de envío",

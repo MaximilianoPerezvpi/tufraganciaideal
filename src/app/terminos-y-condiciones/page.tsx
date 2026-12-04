@@ -26,7 +26,7 @@ const SECCIONES = [
   {
     titulo: "4. Envíos",
     texto:
-      "Envíos a todo el país por agencia (DAC u otra, según tu localidad) o delivery en Montevideo. Los tiempos y costos de envío se detallan en la Política de Envíos. El costo se calcula según tu departamento y te lo confirmamos por WhatsApp antes de que pagues.",
+      "Envíos a todo el país por agencia (DAC u otra, según tu localidad). Los tiempos y costos de envío se detallan en la Política de Envíos. El costo se calcula según tu departamento y te lo confirmamos por WhatsApp antes de que pagues.",
   },
   {
     titulo: "5. Devoluciones y garantía",

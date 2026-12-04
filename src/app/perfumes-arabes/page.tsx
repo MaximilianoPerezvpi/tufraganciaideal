@@ -4,7 +4,7 @@ import PaginaCategoria from "@/components/PaginaCategoria";
 export const metadata: Metadata = {
   title: "Perfumes árabes originales en Uruguay",
   description:
-    "Perfumes árabes originales y sellados en Uruguay: Lattafa, Armaf, Afnan, Maison Alhambra, Rasasi y más. Consultá por WhatsApp y recibilo en Montevideo o todo el país.",
+    "Perfumes árabes originales y sellados en Uruguay: Lattafa, Armaf, Afnan, Maison Alhambra, Rasasi y más. Consultá por WhatsApp y te lo enviamos a todo el país.",
   alternates: { canonical: "/perfumes-arabes" },
 };
 

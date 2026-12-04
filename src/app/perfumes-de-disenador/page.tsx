@@ -4,7 +4,7 @@ import PaginaCategoria from "@/components/PaginaCategoria";
 export const metadata: Metadata = {
   title: "Perfumes de diseñador originales en Uruguay",
   description:
-    "Perfumes de diseñador originales y sellados en Uruguay: Dior, Chanel, Versace, Carolina Herrera, Paco Rabanne y más. Consultá por WhatsApp y recibilo en Montevideo o todo el país.",
+    "Perfumes de diseñador originales y sellados en Uruguay: Dior, Chanel, Versace, Carolina Herrera, Paco Rabanne y más. Consultá por WhatsApp y te lo enviamos a todo el país.",
   alternates: { canonical: "/perfumes-de-disenador" },
 };
 

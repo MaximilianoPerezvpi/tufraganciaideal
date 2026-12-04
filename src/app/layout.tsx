@@ -31,7 +31,7 @@ const dmSans = DM_Sans({
 const TITULO_COMPARTIR =
   "TuFragancia Ideal | Perfumes Árabes y de Diseñador en Uruguay";
 const DESCRIPCION_COMPARTIR =
-  "Comprá perfumes originales en Uruguay: árabes y de diseñador, sellados. Consultá por WhatsApp y recibilo en Montevideo o en todo el país.";
+  "Comprá perfumes originales en Uruguay: árabes y de diseñador, sellados. Consultá por WhatsApp y te lo enviamos a todo el país.";
 
 export const metadata: Metadata = {
   // Un solo dominio para todo (canonical, OG, sitemap, JSON-LD): `site.url`.
@@ -46,7 +46,6 @@ export const metadata: Metadata = {
     "perfumes árabes Uruguay",
     "perfumes de diseñador Uruguay",
     "perfumería online Uruguay",
-    "perfumes originales Montevideo",
     "TuFragancia Ideal",
   ],
   alternates: { canonical: "/" },

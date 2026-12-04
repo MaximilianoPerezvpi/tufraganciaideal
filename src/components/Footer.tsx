@@ -15,7 +15,7 @@ const GARANTIAS = [
 const MEDIOS_PAGO = ["Transferencia bancaria", "Efectivo", "Mercado Pago (link de pago)"];
 // TODO: confirmar agencias (ver REVISION-MANUAL.md). DAC es la única que
 // aparecía en todas las versiones del sitio.
-const AGENCIAS_ENVIO = ["DAC (interior)", "Delivery en Montevideo"];
+const AGENCIAS_ENVIO = ["DAC u otra agencia, según tu localidad"];
 
 const DATOS_EMPRESA = [
   tienda.empresa.razonSocial,
@@ -57,7 +57,7 @@ const FAQ = [
   {
     pregunta: "¿Cuánto tarda en llegar?",
     respuesta:
-      "Primero te confirmamos por WhatsApp el tiempo de entrega de tu perfume. Una vez despachado: en Montevideo, alrededor de 24 h por delivery; en el interior, entre 24 y 72 h hábiles por agencia (DAC u otra, según tu localidad).",
+      "Primero te confirmamos por WhatsApp el tiempo de entrega de tu perfume. Una vez despachado, por agencia (DAC u otra, según tu localidad): entre 24 y 72 h hábiles.",
   },
   {
     pregunta: "¿Qué medios de pago aceptan?",

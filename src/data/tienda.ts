@@ -15,7 +15,7 @@ export type DatosTienda = {
 export const tienda: DatosTienda = {
   /**
    * Costo o regla de envío, tal cual querés que se lea junto al botón de
-   * compra. Ej.: "Envío al interior por DAC: $ 250" o "Envío gratis desde
+   * compra. Ej.: "Envío por DAC: $ 250" o "Envío gratis desde
    * $ 5.000". Vacío = se muestra solo lo que ya está definido: "el costo
    * depende de tu departamento y te lo confirmamos antes de pagar".
    */
