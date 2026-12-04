@@ -47,7 +47,7 @@ export const sorteo: Sorteo = {
   fin: "2026-12-18",
   // Confirmado por el dueño (2026-12-04).
   fechaSorteo: "2026-12-20",
-  anuncioGanador: "",
+  anuncioGanador: "Lo anunciamos en las historias de Instagram de @tufraganciaidealuy.",
   mensajeWhatsApp: "¡Hola! Quiero participar del Sorteo de Navidad.",
   lineaPedido: "Participo del Sorteo de Navidad.",
   mensajeCierre: "Sorteo realizado. ¡Gracias por participar!",
