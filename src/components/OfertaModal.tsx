@@ -27,6 +27,8 @@ export default function OfertaModal({
       onCerrar={onCerrar}
       etiqueta={`${oferta.etiqueta}: ${oferta.titulo}`}
       anchoMaximo="max-w-5xl"
+      // En celular no tapa toda la pantalla: queda aire arriba y abajo.
+      altoMaximo="max-h-[78vh] sm:max-h-[90vh]"
     >
       <div className="px-5 pb-6 pt-7 sm:px-8 sm:pb-7 sm:pt-8">
         <header className="pr-10 text-center sm:px-10">

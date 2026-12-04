@@ -19,6 +19,7 @@ export default function Modal({
   etiqueta,
   children,
   anchoMaximo = "max-w-lg",
+  altoMaximo = "max-h-[90vh]",
 }: {
   abierto: boolean;
   onCerrar: () => void;
@@ -27,6 +28,8 @@ export default function Modal({
   children: React.ReactNode;
   /** Clase Tailwind de ancho máximo del panel (ej. "max-w-2xl"). */
   anchoMaximo?: string;
+  /** Clase Tailwind de alto máximo del panel (ej. "max-h-[78vh]"). */
+  altoMaximo?: string;
 }) {
   const botonCerrar = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -102,14 +105,16 @@ export default function Modal({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={oculto}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className={`relative max-h-[90vh] w-full overflow-y-auto rounded-2xl border border-borde bg-noche shadow-[0_24px_60px_-20px_rgba(14,42,96,0.45)] ${anchoMaximo}`}
+              className={`relative w-full overflow-y-auto overscroll-contain rounded-2xl border border-borde bg-noche shadow-[0_24px_60px_-20px_rgba(14,42,96,0.45)] ${altoMaximo} ${anchoMaximo}`}
             >
               <button
                 ref={botonCerrar}
                 type="button"
                 onClick={onCerrar}
                 aria-label="Cerrar"
-                className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-borde bg-carbon text-arena transition-colors hover:border-arena hover:text-marfil"
+                // Sticky (no absolute): sigue a la vista aunque se scrollee
+                // el contenido del panel. No ocupa alto (mt + h = -mb).
+                className="sticky top-3 z-10 -mb-[3.25rem] ml-auto mr-3 mt-3 flex h-10 w-10 items-center justify-center rounded-full border border-borde bg-carbon text-arena shadow-sm transition-colors hover:border-arena hover:text-marfil sm:mr-4 sm:mt-4 sm:-mb-14"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                   <path

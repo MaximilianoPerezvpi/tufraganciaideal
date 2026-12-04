@@ -69,7 +69,8 @@ export const ofertaEspecial: OfertaEspecial = {
   titulo: "3 fragancias de diseñador",
   subtitulo: "Originales y sellados. Pedilos por WhatsApp y te lo enviamos a todo Uruguay.",
   // fechaFin: "2026-12-31",
-  retrasoSegundos: 4,
+  // 30 s (auditoría #25): antes eran 4 s. También abre al 2.º scroll.
+  retrasoSegundos: 30,
   perfumes: [
     {
       id: "oferta-armani-stronger-with-you-powerfully",

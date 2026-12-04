@@ -12,6 +12,9 @@ const oferta = ofertaEspecial;
 const CLAVE_CERRADA = `oferta-cerrada:${oferta.id}`;
 const CLAVE_SESION = `oferta-vista:${oferta.id}`;
 
+/** Evento global para abrir el pop-up desde otro lado (ej. el hero). */
+export const EVENTO_ABRIR_OFERTA = "tfi:abrir-oferta";
+
 function leer(storage: "local" | "session", clave: string): string | null {
   try {
     return (storage === "local" ? localStorage : sessionStorage).getItem(clave);
@@ -30,8 +33,8 @@ function guardar(storage: "local" | "session", clave: string) {
 
 /**
  * Oferta especial: abre el pop-up solo UNA vez por sesión (a los
- * `retrasoSegundos` o, en desktop, cuando el mouse sale por arriba de la
- * ventana) y nunca más si el usuario lo cerró. El botón fijo "Ver oferta"
+ * `retrasoSegundos`, al SEGUNDO scroll del usuario o, en desktop, cuando el
+ * mouse sale por arriba de la ventana) y nunca más si el usuario lo cerró. El botón fijo "Ver oferta"
  * lo vuelve a abrir cuando quiera. Datos: `src/data/ofertaEspecial.ts`.
  */
 export default function OfertaEspecial() {
@@ -75,12 +78,37 @@ export default function OfertaEspecial() {
     };
     if (conMouse) document.addEventListener("mouseout", alSalir);
 
+    // Segundo scroll: cuenta "tandas" de scroll (una tanda termina tras
+    // 400 ms quieto). Al empezar la segunda tanda, se abre.
+    let tandas = 0;
+    let enTanda = false;
+    let finTanda: number | undefined;
+    const alScrollear = () => {
+      if (!enTanda) {
+        enTanda = true;
+        tandas += 1;
+        if (tandas >= 2) return abrirUnaVez();
+      }
+      window.clearTimeout(finTanda);
+      finTanda = window.setTimeout(() => (enTanda = false), 400);
+    };
+    window.addEventListener("scroll", alScrollear, { passive: true });
+
     function limpiar() {
       window.clearTimeout(temporizador);
+      window.clearTimeout(finTanda);
       document.removeEventListener("mouseout", alSalir);
+      window.removeEventListener("scroll", alScrollear);
     }
     return limpiar;
   }, [abrir]);
+
+  // Apertura a pedido desde otros componentes (no cuenta como "cerrado").
+  useEffect(() => {
+    if (!vigente) return;
+    window.addEventListener(EVENTO_ABRIR_OFERTA, abrir);
+    return () => window.removeEventListener(EVENTO_ABRIR_OFERTA, abrir);
+  }, [vigente, abrir]);
 
   if (!vigente) return null;
 
@@ -92,7 +120,7 @@ export default function OfertaEspecial() {
         type="button"
         onClick={abrir}
         aria-haspopup="dialog"
-        className="fixed bottom-24 left-4 z-40 flex items-center gap-2 rounded-full border border-champan/40 bg-carbon/90 px-4 py-2.5 text-sm text-champan shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)] backdrop-blur-sm transition-colors hover:border-champan hover:text-oro-claro md:bottom-6 md:left-6"
+        className="fixed bottom-24 left-4 z-40 flex items-center gap-2 rounded-full border border-champan/40 bg-carbon/90 px-4 py-2.5 text-sm text-champan shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)] transition-colors hover:border-champan hover:text-oro-claro md:bottom-6 md:left-6"
       >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
           <path
