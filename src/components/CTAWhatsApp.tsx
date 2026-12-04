@@ -22,7 +22,7 @@ export default function CTAWhatsApp() {
           <BotonPedidoWhatsApp
             href={linkWhatsApp("Hola! Quiero que me ayuden a elegir un perfume.")}
             origen="home-cta-final"
-            className="mx-auto mt-8 w-full max-w-sm px-8 py-4"
+            className="mx-auto mt-8 w-full max-w-sm px-5 py-4 text-[1.05rem]"
           >
             Escribinos por WhatsApp
           </BotonPedidoWhatsApp>

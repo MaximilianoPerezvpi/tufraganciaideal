@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Archivo } from "next/font/google";
+import { Anton, DM_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { site } from "@/lib/site";
 import BotonFlotanteWhatsApp from "@/components/BotonFlotanteWhatsApp";
@@ -9,20 +9,20 @@ import CartDrawer from "@/components/CartDrawer";
 import OfertaEspecial from "@/components/OfertaEspecial";
 import "./globals.css";
 
-/* Fraunces para títulos: serif de contraste alto con "wonk" activado — da el
-   aire editorial de revista de perfumería sin caer en el Playfair de siempre. */
-const fraunces = Fraunces({
+/* Anton para títulos (guía de marca): condensada y gruesa, se muestra en
+   MAYÚSCULAS (ver .font-display en globals.css). Solo tiene peso 400. */
+const anton = Anton({
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-anton",
 });
 
-/* Archivo para interfaz y cuerpo: grotesca neutra, con buenos números. */
-const archivo = Archivo({
+/* DM Sans para interfaz y cuerpo: sans limpia y legible, con buenos números. */
+const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-archivo",
+  variable: "--font-dm-sans",
 });
 
 // Título y descripción para compartir (WhatsApp, redes): literales acá,
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14100C",
+  themeColor: "#143374",
   colorScheme: "dark",
 };
 
@@ -99,7 +99,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-UY" className={`${fraunces.variable} ${archivo.variable}`}>
+    <html lang="es-UY" className={`${anton.variable} ${dmSans.variable}`}>
       <body>
         {children}
 

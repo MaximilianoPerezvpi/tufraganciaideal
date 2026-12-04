@@ -8,7 +8,7 @@ export default function CTACatalogo() {
   return (
     <section className="py-20 md:py-28">
       <div className="marco">
-        <div className="relative overflow-hidden rounded-2xl border border-oro-vivo/25 bg-carbon px-6 py-16 text-center sm:px-12">
+        <div className="franjas-suaves relative overflow-hidden rounded-2xl border border-champan/30 bg-carbon px-6 py-16 text-center sm:px-12">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-oro-vivo/15 blur-[110px]"
@@ -23,7 +23,7 @@ export default function CTACatalogo() {
           </p>
           <Link
             href="/catalogo"
-            className="relative mt-8 inline-flex items-center gap-2.5 rounded-full bg-champan px-8 py-4 font-medium text-noche transition-all duration-200 hover:-translate-y-0.5 hover:bg-oro-claro hover:shadow-[0_10px_30px_-10px_var(--color-oro-vivo)]"
+            className="relative mt-8 inline-flex items-center gap-2.5 rounded-full bg-champan px-8 py-4 font-bold text-noche transition-all duration-200 hover:-translate-y-0.5 hover:bg-oro-claro"
           >
             Ver Catálogo Completo ({total}+ Fragancias)
           </Link>

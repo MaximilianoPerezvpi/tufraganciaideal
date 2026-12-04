@@ -37,8 +37,8 @@ export default function Hero() {
       id="inicio"
       className="relative flex min-h-[88vh] items-center overflow-hidden pt-[104px]"
     >
-      {/* Fondo: frasco YSL MYSLF L'Absolu + degradé oscuro encima para que
-          el texto siempre tenga contraste. */}
+      {/* Fondo: frasco YSL MYSLF L'Absolu + degradé azul de marca encima
+          para que el texto siempre tenga contraste. */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center">
         <Image
           src="/hero-bg.png"
@@ -48,7 +48,7 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-noche via-noche/90 to-noche/40" />
       </div>
 
       <motion.div
@@ -57,10 +57,10 @@ export default function Hero() {
         variants={contenedor}
         className="marco relative z-10 py-16 md:py-20"
       >
-        <div className="max-w-[36ch]">
+        <div className="max-w-[36rem]">
           <motion.span
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/5 px-4 py-2 text-sm text-champan backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/60 px-4 py-2 text-sm font-medium text-champan backdrop-blur-md"
           >
             <Sparkles className="h-4 w-4" aria-hidden />
             Perfumería Árabe &amp; Diseñador en Uruguay
@@ -68,9 +68,9 @@ export default function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 font-display text-[length:var(--text-hero)] font-light leading-[0.95] tracking-[-0.02em] text-marfil"
+            className="mt-6 font-display text-[length:var(--text-hero)] leading-[0.95] text-marfil"
           >
-            <span className="bg-gradient-to-r from-champan via-oro-claro to-[#D4AF37] bg-clip-text text-transparent">
+            <span className="text-marfil">
               Elegancia que deja huella
             </span>
           </motion.h1>
@@ -90,7 +90,7 @@ export default function Hero() {
           >
             <Link
               href="/catalogo"
-              className="rounded-full bg-[#D4AF37] px-8 py-4 text-center font-semibold text-black transition-transform duration-200 hover:scale-[1.02] hover:bg-oro-claro active:scale-[0.99]"
+              className="whitespace-nowrap rounded-full bg-champan px-8 py-4 text-center font-bold text-noche transition-transform duration-200 hover:scale-[1.02] hover:bg-oro-claro active:scale-[0.99]"
             >
               Explorar Catálogo
             </Link>
@@ -99,7 +99,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               data-wa-origen="hero"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-8 py-4 text-center text-marfil backdrop-blur-md transition-colors hover:border-champan hover:text-champan"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-vetiver bg-carbon/60 px-8 py-4 text-center font-semibold text-marfil backdrop-blur-md transition-colors hover:bg-vetiver hover:text-noche"
             >
               <MessageCircle className="h-4 w-4" aria-hidden />
               Asesoría por WhatsApp
@@ -114,8 +114,8 @@ export default function Hero() {
           >
             {PUNTOS_DE_CONFIANZA.map(({ Icono, texto }) => (
               <li key={texto} className="flex items-center gap-2.5">
-                <Icono className="h-5 w-5 shrink-0 text-[#D4AF37]" aria-hidden />
-                <span className="text-sm text-marfil">{texto}</span>
+                <Icono className="h-5 w-5 shrink-0 text-champan" aria-hidden />
+                <span className="text-sm font-medium text-marfil">{texto}</span>
               </li>
             ))}
           </motion.ul>

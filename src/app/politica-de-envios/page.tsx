@@ -12,7 +12,7 @@ const SECCIONES = [
   {
     titulo: "Agencias de envío",
     texto:
-      "Enviamos a todo el país por agencia (DAC u otra, según tu localidad). En Montevideo también podés recibirlo por delivery o coordinar un retiro sin costo. Lo acordamos por WhatsApp al confirmar el pedido.",
+      "Enviamos a todo el país por agencia (DAC u otra, según tu localidad). En Montevideo también podés recibirlo por delivery. Lo acordamos por WhatsApp al confirmar el pedido.",
   },
   {
     titulo: "Tiempos de entrega",

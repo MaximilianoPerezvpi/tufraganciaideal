@@ -61,12 +61,12 @@ export default function TarjetaProducto({
           />
 
           {/* Badge de originalidad: verde, el mismo en todo el sitio. */}
-          <span className="absolute left-3 top-3 rounded-full bg-noche/80 px-3 py-1 text-micro text-vetiver backdrop-blur-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-carbon/90 px-3 py-1 text-micro font-semibold text-vetiver backdrop-blur-sm">
             100% original sellado
           </span>
 
           {/* Badge de familia: Árabe o Diseñador. */}
-          <span className="absolute bottom-3 left-3 rounded-full border border-marfil/25 bg-noche/70 px-3 py-1 text-micro text-marfil backdrop-blur-sm">
+          <span className="absolute bottom-3 left-3 rounded-full bg-champan px-3 py-1 text-micro font-bold uppercase tracking-wider text-noche">
             {producto.categoria === "árabes" ? "Árabe" : "Diseñador"}
           </span>
         </Link>
@@ -84,7 +84,7 @@ export default function TarjetaProducto({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-micro text-arena">{producto.casa}</p>
+        <p className="text-micro font-semibold uppercase tracking-wider text-arena">{producto.casa}</p>
         <h3 className="mt-1 font-display text-[1.3rem] leading-tight text-marfil">
           <Link
             href={`/producto/${producto.slug}`}
@@ -129,7 +129,7 @@ export default function TarjetaProducto({
         )}
 
         <div className="mt-auto pt-6">
-          <p className="cifras text-2xl text-champan">
+          <p className="cifras text-2xl font-bold text-champan">
             {precio(producto.precio_uyu)}
           </p>
 

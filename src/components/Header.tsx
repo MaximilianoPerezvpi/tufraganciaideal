@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { linkWhatsApp, navegacion } from "@/lib/site";
@@ -28,7 +29,7 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Franja de anuncio: fija, siempre sólida (no se pone vidrio al scrollear). */}
-      <div className="flex h-8 items-center justify-center bg-noche px-4 text-center">
+      <div className="franjas flex h-8 items-center justify-center bg-noche px-4 text-center">
         {/* En celular, versión corta: la larga ocupaba 3 líneas y se cortaba. */}
         <p className="kicker truncate text-[0.68rem]">
           ✨ Envíos a todo Uruguay
@@ -40,11 +41,22 @@ export default function Header() {
 
       <div className="vidrio">
         <div className="marco flex h-[72px] items-center justify-between gap-2 sm:gap-4">
-          <Link href="/" className="flex shrink-0 items-baseline gap-1.5 sm:gap-2">
-            <span className="font-display text-[1.2rem] leading-none text-marfil sm:text-[1.35rem]">
+          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            {/* Logo circular de la marca (public/marca). El texto de al lado
+                sigue siendo el nombre accesible del link. */}
+            <Image
+              src="/marca/logo-tufraganciaideal.png"
+              alt=""
+              width={252}
+              height={252}
+              priority
+              sizes="(min-width: 640px) 56px, 48px"
+              className="h-12 w-12 shrink-0 rounded-full sm:h-14 sm:w-14"
+            />
+            <span className="font-display text-[1.15rem] leading-none text-marfil sm:text-[1.4rem]">
               TuFragancia
             </span>
-            <span className="font-display text-[1.2rem] italic leading-none text-champan sm:text-[1.35rem]">
+            <span className="-ml-1 font-display text-[1.15rem] italic leading-none text-champan sm:-ml-1.5 sm:text-[1.4rem]">
               Ideal
             </span>
           </Link>
@@ -58,7 +70,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-sm text-arena transition-colors hover:text-marfil"
+                className="text-sm font-medium text-arena transition-colors hover:text-marfil"
               >
                 {item.etiqueta}
               </Link>
@@ -68,7 +80,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               data-wa-origen="header"
-              className="flex h-11 items-center rounded-full border border-vetiver/60 px-5 text-sm text-vetiver transition-colors hover:bg-vetiver hover:text-noche"
+              className="flex h-11 items-center rounded-full bg-vetiver px-5 text-sm font-semibold text-noche transition-colors hover:bg-vetiver/85"
             >
               WhatsApp
             </a>

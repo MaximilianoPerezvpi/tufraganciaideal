@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { linkWhatsApp, navegacion, site } from "@/lib/site";
 
@@ -13,7 +14,7 @@ const GARANTIAS = [
 const MEDIOS_PAGO = ["Transferencia bancaria", "Efectivo", "Mercado Pago (link de pago)"];
 // TODO: confirmar agencias (ver REVISION-MANUAL.md). DAC es la única que
 // aparecía en todas las versiones del sitio.
-const AGENCIAS_ENVIO = ["DAC (interior)", "Delivery en Montevideo", "Retiro coordinado"];
+const AGENCIAS_ENVIO = ["DAC (interior)", "Delivery en Montevideo"];
 
 const ENLACES_LEGALES = [
   { href: "/terminos-y-condiciones", etiqueta: "Términos y Condiciones" },
@@ -40,7 +41,7 @@ const FAQ = [
   {
     pregunta: "¿Cuánto tarda en llegar?",
     respuesta:
-      "Primero te confirmamos por WhatsApp el tiempo de entrega de tu perfume. Una vez despachado: en Montevideo, alrededor de 24 h por delivery (o retiro coordinado); en el interior, entre 24 y 72 h hábiles por agencia (DAC u otra, según tu localidad).",
+      "Primero te confirmamos por WhatsApp el tiempo de entrega de tu perfume. Una vez despachado: en Montevideo, alrededor de 24 h por delivery; en el interior, entre 24 y 72 h hábiles por agencia (DAC u otra, según tu localidad).",
   },
   {
     pregunta: "¿Qué pasa si mi pedido llega dañado o con un problema?",
@@ -99,13 +100,21 @@ function AcordeonFAQ() {
 export default function Footer() {
   return (
     <footer className="border-t border-borde bg-carbon">
-      <div aria-hidden className="filo-oro h-px w-full" />
+      <div aria-hidden className="filo-oro h-1.5 w-full" />
 
       {/* Fila principal: 4 columnas (logo, enlaces, redes, medios de pago). */}
       <div className="marco grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div className="max-w-[28ch]">
-          <p className="font-display text-[1.4rem] text-marfil">
-            TuFragancia<span className="italic text-champan">Ideal</span>
+          <Image
+            src="/marca/logo-tufraganciaideal.png"
+            alt=""
+            width={252}
+            height={252}
+            sizes="80px"
+            className="mb-4 h-20 w-20 rounded-full"
+          />
+          <p className="font-display text-[1.6rem] leading-none text-marfil">
+            TuFragancia<span className="ml-1.5 italic text-champan">Ideal</span>
           </p>
           <p className="mt-3 text-sm leading-relaxed text-arena">
             Perfumes originales sellados. {site.ciudad}, {site.pais}.

@@ -3,7 +3,7 @@ import { ShieldCheck } from "lucide-react";
 
 /**
  * Banner editorial a mitad de la home: primer plano del relieve YSL como
- * fondo, con overlay bien oscuro para que el sello de garantía se lea
+ * fondo, con overlay azul y franjas de marca para que el sello de garantía se lea
  * como un certificado, no como una foto de producto más.
  */
 export default function LuxuryBanner() {
@@ -17,16 +17,16 @@ export default function LuxuryBanner() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/80" />
+        <div className="franjas-suaves absolute inset-0 bg-noche/90" />
       </div>
 
       <div className="marco relative z-10 flex flex-col items-center text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-white/5 px-4 py-2 text-micro tracking-[0.15em] text-champan backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full border border-champan/50 bg-carbon/70 px-4 py-2 text-micro font-bold tracking-[0.15em] text-champan backdrop-blur-md">
           <ShieldCheck className="h-4 w-4" aria-hidden />
           100% ORIGINALES SELLADOS
         </span>
 
-        <h2 className="mt-6 max-w-[24ch] font-display text-[length:var(--text-medio)] font-light leading-tight text-marfil">
+        <h2 className="mt-6 max-w-[24ch] font-display text-[length:var(--text-titulo)] leading-tight text-marfil">
           100% perfumes originales
         </h2>
 

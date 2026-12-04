@@ -38,18 +38,13 @@ const PAGOS = [
 const ENVIOS = [
   {
     nombre: "Montevideo",
-    detalle: "Delivery, o retiro coordinado sin costo.",
+    detalle: "Delivery a domicilio.",
     plazo: "~24 h",
   },
   {
     nombre: "Interior del país",
     detalle: "Por agencia (DAC u otra, según tu localidad).",
     plazo: "24 a 72 h hábiles",
-  },
-  {
-    nombre: "Retiro sin costo",
-    detalle: "Coordinamos un punto de encuentro en Montevideo.",
-    plazo: "Gratis",
   },
 ];
 

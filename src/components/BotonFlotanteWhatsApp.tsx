@@ -24,7 +24,7 @@ export default function BotonFlotanteWhatsApp() {
       aria-label="Consultar por WhatsApp"
       // bottom-24 en mobile: dejar lugar a la barra fija de compra de la
       // página de producto, que también vive abajo del todo.
-      className={`fixed bottom-24 right-6 z-40 h-14 w-14 ${enFicha ? "hidden md:flex" : "flex"} items-center justify-center rounded-full bg-vetiver text-noche shadow-[0_8px_24px_-6px_rgba(0,0,0,0.5)] transition-transform hover:scale-105 md:bottom-6`}
+      className={`fixed bottom-24 right-6 z-40 h-14 w-14 ${enFicha ? "hidden md:flex" : "flex"} items-center justify-center rounded-full bg-vetiver text-noche shadow-[0_8px_24px_-6px_rgba(8,24,60,0.6)] transition-transform hover:scale-105 md:bottom-6`}
     >
       {!sinMovimiento && (
         <motion.span

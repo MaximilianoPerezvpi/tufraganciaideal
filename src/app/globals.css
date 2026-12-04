@@ -1,33 +1,50 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   SISTEMA DE DISEÑO — TuFraganciaIdeal
+   SISTEMA DE DISEÑO — TuFraganciaIdeal (identidad azul, dic. 2026)
    Tailwind v4: todo lo que va en @theme se convierte en utilidad.
-   --color-champan  ->  bg-champan / text-champan / border-champan
    Cambiás un hex acá y cambia toda la web. No toques colores sueltos
    en los componentes.
+
+   1) TOKENS DE MARCA (--color-brand-*): la paleta real. Los hex de
+      navy, franja y celeste salen del logo / guía de marca
+      (01_BRANDING/logo_original_recortado.png + tablero_de_marca.png).
+   2) ALIAS SEMÁNTICOS (noche, carbon, champan…): los nombres que ya usan
+      los componentes. Se conservan para no reescribir ~700 clases; cada
+      uno apunta a un token de marca. Los nombres viejos ("champán",
+      "oro") quedaron por compatibilidad: hoy son azul/celeste.
    ────────────────────────────────────────────────────────────── */
 @theme {
-  /* Base: negros cálidos, no grises. El fondo es "jugo de perfume
-     en sombra", no un #111 neutro. */
-  --color-noche: #14100c;
-  --color-carbon: #1d1712;
-  --color-humo: #2a2119;
-  --color-borde: #3a2f24;
+  /* ── 1) Paleta de marca ─────────────────────────────────────── */
+  --color-brand-navy: #143374; /* azul del logo / guía — fondo principal */
+  --color-brand-navy-deep: #0e2a60; /* derivado: header, footer, tarjetas */
+  --color-brand-stripe: #203d7b; /* franja diagonal (guía de marca) */
+  --color-brand-line: #3f619f; /* derivado: bordes y divisores */
+  --color-brand-sky: #cfdcf5; /* celeste (anillo del logo) — acento */
+  --color-brand-sky-light: #e2ebfa; /* celeste claro (guía) */
+  --color-brand-white: #ffffff;
+  --color-brand-mist: #b4c6ea; /* derivado: texto secundario sobre azul */
+  --color-brand-accent: #7fa6ee; /* derivado: brillos y bordes de hover */
+  --color-brand-whatsapp: #25d366; /* verde WhatsApp: SOLO botones de WhatsApp y "original" */
 
-  /* Acentos */
-  --color-champan: #d9b679; /* producto, precios, CTA principal */
-  --color-oro-claro: #ebd3a3; /* hover / brillos */
-  --color-oro-vivo: #d4af37; /* glow de tarjetas: más saturado que el champán de texto */
-  --color-vetiver: #8a9a7b; /* SOLO "original verificado" */
+  /* ── 2) Alias semánticos (no renombrar: los usan los componentes) ── */
+  --color-noche: var(--color-brand-navy); /* fondo de página */
+  --color-carbon: var(--color-brand-navy-deep); /* superficies: tarjetas, footer */
+  --color-humo: var(--color-brand-sky-light); /* fondo de fotos de producto */
+  --color-borde: var(--color-brand-line);
 
-  /* Texto */
-  --color-marfil: #f2eadc;
-  --color-arena: #a3937c;
+  --color-champan: var(--color-brand-sky); /* acento: precios, kicker, CTA */
+  --color-oro-claro: var(--color-brand-white); /* hover de acentos */
+  --color-oro-vivo: var(--color-brand-accent); /* brillo de tarjetas */
+  --color-vetiver: var(--color-brand-whatsapp); /* WhatsApp + "original verificado" */
 
-  /* Tipografías (las inyecta next/font desde layout.tsx) */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-marfil: var(--color-brand-white); /* texto principal */
+  --color-arena: var(--color-brand-mist); /* texto secundario */
+
+  /* Tipografías (las inyecta next/font desde layout.tsx).
+     Títulos: Anton (condensada, gruesa, en MAYÚSCULAS). Cuerpo: DM Sans. */
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* Escala tipográfica (proporción ~1.25, redondeada a píxeles limpios) */
   --text-micro: 0.75rem;
@@ -51,8 +68,23 @@ body {
   background-color: var(--color-noche);
   color: var(--color-marfil);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv05";
   -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos de marca: condensada, gruesa y en MAYÚSCULAS (solo visual: el
+   texto del HTML no cambia). Anton no tiene itálica ni pesos finos: se
+   evita la itálica/negrita "falsa" que inventaría el navegador. */
+@layer utilities {
+  .font-display {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    font-style: normal;
+    font-synthesis: none;
+  }
+  .font-display * {
+    font-style: normal;
+  }
 }
 
 /* Números alineados en precios y mililitros. */
@@ -62,52 +94,74 @@ body {
 }
 
 /* Foco visible y coherente en todo el sitio (accesibilidad de teclado). */
-:where(a, button, input, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-champan);
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-sky);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--color-champan);
-  color: var(--color-noche);
+  background: var(--color-brand-sky);
+  color: var(--color-brand-navy);
 }
 
 /* ── Utilidades propias ───────────────────────────────────────── */
 
-/* Vidrio: superficie translúcida con borde cálido. Se usa en el header
-   y en las tarjetas, nunca sobre fondos planos sin nada detrás. */
+/* Superficie del header: azul profundo casi opaco, con un leve blur para
+   lo que pasa por debajo al scrollear. */
 @utility vidrio {
-  background-color: color-mix(in oklab, var(--color-carbon) 72%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid color-mix(in oklab, var(--color-borde) 85%, transparent);
+  background-color: color-mix(in oklab, var(--color-brand-navy-deep) 94%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-brand-line) 70%, transparent);
 }
 
-/* Filo dorado superior: simula el reflejo del vidrio de un frasco. */
-@utility filo-oro {
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, var(--color-champan) 55%, transparent),
-    transparent
+/* ELEMENTO DE MARCA: franjas diagonales azules (como en la guía de marca).
+   Va como capa de fondo sobre una superficie azul; nunca detrás de texto
+   chico sin contraste suficiente. */
+@utility franjas {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-brand-stripe) 0 26px,
+    transparent 26px 52px
   );
 }
 
-/* Kicker editorial: la etiqueta chica en mayúsculas arriba de un título de
-   sección ("CATÁLOGO", "GARANTÍA"). Da el aire de revista de perfumería. */
-@utility kicker {
-  font-size: var(--text-micro);
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-champan);
+/* Versión sutil de las franjas, para fondos de tarjetas y secciones. */
+@utility franjas-suaves {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-brand-stripe) 70%, transparent) 0 18px,
+    transparent 18px 36px
+  );
 }
 
-/* Glow dorado de tarjeta: un halo apenas visible al hover (usar con
-   `hover:glow-oro` + `transition-shadow`), nunca un brillo genérico blanco. */
+/* Separador de marca: banda fina de franjas celestes sobre azul (antes era
+   el "filo dorado"). Darle altura con h-1.5 / h-2. */
+@utility filo-oro {
+  background-color: var(--color-brand-navy);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-brand-sky) 0 6px,
+    transparent 6px 14px
+  );
+  opacity: 0.85;
+}
+
+/* Kicker: la etiqueta chica en mayúsculas arriba de un título de sección
+   ("CATÁLOGO", "GARANTÍA"). */
+@utility kicker {
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-sky);
+}
+
+/* Brillo de tarjeta al hover: un halo celeste apenas visible (usar con
+   `hover:glow-oro` + `transition-shadow`). Sin sombras exageradas. */
 @utility glow-oro {
-  box-shadow: 0 0 32px -8px color-mix(in oklab, var(--color-oro-vivo) 45%, transparent);
+  box-shadow: 0 10px 28px -14px color-mix(in oklab, var(--color-brand-accent) 70%, transparent);
 }
 
 /* Contenedor único del sitio. */
@@ -123,14 +177,14 @@ body {
   }
 }
 
-/* Nota olfativa: degradado dorado en reposo (invisible, corrido fuera de
-   vista) que barre la pill al hacer hover. Se combina con
+/* Nota olfativa: barrido celeste en reposo (invisible, corrido fuera de
+   vista) que cruza la pill al hacer hover. Se combina con
    `whileHover={{ scale, y }}` de Framer Motion en el componente. */
 @utility nota-shimmer {
   background-image: linear-gradient(
     100deg,
     transparent 30%,
-    color-mix(in oklab, var(--color-oro-vivo) 55%, transparent) 50%,
+    color-mix(in oklab, var(--color-brand-accent) 45%, transparent) 50%,
     transparent 70%
   );
   background-size: 250% 100%;
