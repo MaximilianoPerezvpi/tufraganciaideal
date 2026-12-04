@@ -93,3 +93,12 @@ Leyenda: ✅ Cumple · ❌ No cumple · ⚠️ Parcial · ➖ No aplica · ❓ N
 - **Carrito abandonado (#13):** sin backend ni datos del cliente; solo propuesta.
 - **Rendimiento (#21), resto:** sacar el JSON-LD del catálogo del home o cambiar la foto del hero afecta SEO/contenido: lo dejo a tu decisión.
 - **Lint:** el proyecto no tiene ESLint configurado; se verificó con `next build` (tipos) sin errores.
+
+## Respuestas del dueño (2026-12-04)
+1. Prueba social: **no** hay material → #03 queda ❓ (el componente muestra reseñas apenas se carguen).
+2. Fotos extra: **no** → #06 queda ❓ (galería lista, sin cambios visibles).
+3. Tarifa de envío: **no** hay → se mantiene "el costo depende de tu departamento y te lo confirmamos antes de pagar".
+4. Devoluciones: **7 días, frasco sin abrir, confirmado**. Se QUITÓ "si llega dañado, la devolución/envío corre por nuestra cuenta" (Términos §5, Política de Envíos, sección Originales y la pregunta del FAQ "¿Qué pasa si mi pedido llega dañado…?").
+5. Ciudad: **cambiada a Colonia** (`site.ciudad`: footer, Contacto, Términos, datos para Google). Resto de datos de empresa: sin mostrar.
+6. Historia: **no** → "Sobre nosotros" sin sección de historia.
+7. Instagram @tufraganciaidealuy: **confirmado** → #20 ✅.

@@ -76,10 +76,9 @@ export default function Originales() {
 
         <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-vetiver/30 bg-vetiver/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-[52ch] text-marfil">
-            {/* TODO: ajustá el plazo de devolución al que realmente vayas a sostener. */}
+            {/* Plazo confirmado por el dueño (2026-12-04): 7 días, frasco sin abrir. */}
             Tenés <span className="cifras text-vetiver">7 días</span> para
-            devolver el frasco sin abrir si te arrepentiste. Y si no llega en
-            condiciones, la devolución corre por nuestra cuenta.
+            devolver el frasco sin abrir si te arrepentiste.
           </p>
           <Link
             href="/catalogo"

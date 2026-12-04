@@ -28,7 +28,7 @@ export const site = {
   // @tufraganciaideal.uy no existe: el dominio no está registrado).
   email: "",
 
-  ciudad: "Montevideo",
+  ciudad: "Colonia",
   pais: "Uruguay",
 } as const;
 

@@ -60,11 +60,6 @@ const FAQ = [
       "Primero te confirmamos por WhatsApp el tiempo de entrega de tu perfume. Una vez despachado: en Montevideo, alrededor de 24 h por delivery; en el interior, entre 24 y 72 h hábiles por agencia (DAC u otra, según tu localidad).",
   },
   {
-    pregunta: "¿Qué pasa si mi pedido llega dañado o con un problema?",
-    respuesta:
-      "Escribinos por WhatsApp contándonos qué pasó (si podés, con fotos). Si el producto no llega en condiciones, la devolución, incluido el envío, corre por nuestra cuenta.",
-  },
-  {
     pregunta: "¿Qué medios de pago aceptan?",
     respuesta:
       "Transferencia bancaria, efectivo cuando corresponda, o Mercado Pago con un link de pago que te enviamos por WhatsApp. La web no cobra: primero te confirmamos disponibilidad y después coordinamos el pago.",

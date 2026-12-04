@@ -32,7 +32,7 @@ const SECCIONES = [
     titulo: "5. Devoluciones y garantía",
     id: "devoluciones",
     texto:
-      "Comercializamos exclusivamente perfumes 100% originales. Tenés 7 días desde que recibís el pedido para devolver un frasco sin abrir. Si el producto no llega en condiciones, la devolución, incluido el envío, corre por nuestra cuenta.",
+      "Comercializamos exclusivamente perfumes 100% originales. Tenés 7 días desde que recibís el pedido para devolver un frasco sin abrir.",
   },
   {
     titulo: "6. Marcas registradas",
