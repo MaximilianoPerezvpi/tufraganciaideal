@@ -60,7 +60,61 @@ function buscarFoto(slug, todosLosSlugs) {
 // el escaneo automático no lo puede resolver solo. Vacío por ahora: la
 // limpieza de 2026-09-28 sacó todas las fotos que no eran del producto real
 // (ver el comentario de IMÁGENES más abajo).
-const FOTOS_EXCEPCION = {};
+const FOTOS_EXCEPCION = {
+  "azzaro|chrome parfum": "/productos/azzaro-chrome-parfum.webp",
+  "carolina herrera|212 heroes for her": "/productos/carolina-herrera-212-heroes-for-her.webp",
+  "carolina herrera|212 vip black": "/productos/carolina-herrera-212-vip-black.webp",
+  "carolina herrera|212 vip men": "/productos/carolina-herrera-212-vip-men.webp",
+  "carolina herrera|212 vip rosé": "/productos/carolina-herrera-212-vip-rose.webp",
+  "carolina herrera|212 vip rosé elixir": "/productos/carolina-herrera-212-vip-rose-elixir.webp",
+  "carolina herrera|bad boy cobalt": "/productos/carolina-herrera-bad-boy-cobalt.webp",
+  "carolina herrera|bad boy cobalt elixir": "/productos/carolina-herrera-bad-boy-cobalt-elixir.webp",
+  "carolina herrera|bad boy": "/productos/carolina-herrera-bad-boy.webp",
+  "carolina herrera|bad boy le parfum": "/productos/carolina-herrera-bad-boy-le-parfum.webp",
+  "carolina herrera|ch men": "/productos/carolina-herrera-ch-men.webp",
+  "carolina herrera|good girl blush": "/productos/carolina-herrera-good-girl-blush.webp",
+  "carolina herrera|good girl blush elixir": "/productos/carolina-herrera-good-girl-blush-elixir.webp",
+  "carolina herrera|good girl supreme": "/productos/carolina-herrera-good-girl-supreme.webp",
+  "carolina herrera|very good girl elixir": "/productos/carolina-herrera-very-good-girl-elixir.webp",
+  "chanel|bleu de chanel l'exclusif": "/productos/chanel-bleu-de-chanel-l-exclusif.webp",
+  "chanel|bleu de chanel parfum": "/productos/chanel-bleu-de-chanel-parfum.webp",
+  "dior|sauvage elixir": "/productos/dior-sauvage-elixir.webp",
+  "giorgio armani|acqua di giò profondo parfum": "/productos/giorgio-armani-acqua-di-gio-profondo-parfum.webp",
+  "giorgio armani|i will": "/productos/giorgio-armani-i-will.webp",
+  "jean paul gaultier|divine": "/productos/jean-paul-gaultier-divine.webp",
+  "jean paul gaultier|divine le parfum": "/productos/jean-paul-gaultier-divine-le-parfum.webp",
+  "jean paul gaultier|la belle": "/productos/jean-paul-gaultier-la-belle.webp",
+  "jean paul gaultier|le male elixir absolu": "/productos/jean-paul-gaultier-le-male-elixir-absolu.webp",
+  "lancôme|idôle aura": "/productos/lancome-idole-aura.webp",
+  "lancôme|idôle nectar": "/productos/lancome-idole-nectar.webp",
+  "lancôme|idôle now": "/productos/lancome-idole-now.webp",
+  "lancôme|la nuit trésor": "/productos/lancome-la-nuit-tresor.webp",
+  "lancôme|la vie est belle l'elixir": "/productos/lancome-la-vie-est-belle-l-elixir.webp",
+  "lancôme|la vie est belle rose extraordinaire": "/productos/lancome-la-vie-est-belle-rose-extraordinaire.webp",
+  "mugler|alien": "/productos/mugler-alien.webp",
+  "mugler|alien goddess": "/productos/mugler-alien-goddess.webp",
+  "mugler|alien pulp": "/productos/mugler-alien-pulp.webp",
+  "mugler|angel": "/productos/mugler-angel.webp",
+  "mugler|angel elixir": "/productos/mugler-angel-elixir.webp",
+  "mugler|angel nova": "/productos/mugler-angel-nova.webp",
+  "narciso rodriguez|all of me": "/productos/narciso-rodriguez-all-of-me.webp",
+  "narciso rodriguez|all of me intense": "/productos/narciso-rodriguez-all-of-me-intense.webp",
+  "narciso rodriguez|for her intense": "/productos/narciso-rodriguez-for-her-intense.webp",
+  "narciso rodriguez|for him vetiver musc": "/productos/narciso-rodriguez-for-him-vetiver-musc.webp",
+  "paco rabanne|1 million royal parfum": "/productos/paco-rabanne-1-million-royal-parfum.webp",
+  "paco rabanne|fame": "/productos/paco-rabanne-fame.webp",
+  "paco rabanne|fame parfum": "/productos/paco-rabanne-fame-parfum.webp",
+  "paco rabanne|lady million": "/productos/paco-rabanne-lady-million.webp",
+  "paco rabanne|million gold": "/productos/paco-rabanne-million-gold.webp",
+  "paco rabanne|million gold elixir": "/productos/paco-rabanne-million-gold-elixir.webp",
+  "paco rabanne|olympéa": "/productos/paco-rabanne-olympea.webp",
+  "paco rabanne|olympéa flora": "/productos/paco-rabanne-olympea-flora.webp",
+  "paco rabanne|olympéa parfum": "/productos/paco-rabanne-olympea-parfum.webp",
+  "paco rabanne|olympéa solar": "/productos/paco-rabanne-olympea-solar.webp",
+  "paco rabanne|phantom parfum": "/productos/paco-rabanne-phantom-parfum.webp",
+  "ralph lauren|ralph's club parfum": "/productos/ralph-lauren-ralph-s-club-parfum.webp",
+  "valentino|born in roma donna coral fantasy": "/productos/valentino-born-in-roma-donna-coral-fantasy.webp",
+};
 
 // Composiciones reales para los perfumes de diseñador ampliamente
 // documentados. El resto usa plantillas genéricas (ver TEMPLATES abajo).
@@ -256,6 +310,660 @@ const BESPOKE = {
     notas: { salida: ["Bergamota", "Limón", "Romero"], corazon: ["Salvia", "Geranio"], fondo: ["Almizcle", "Cedro", "Ámbar"] },
     descripcion: "Acuático y directo. El clásico de verano que nunca falla.",
     familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  // ── Carga diciembre 2026 (fuentes en notas.json, fuera del repo) ──
+  "afnan|9am dive|EDP": {
+    notas: { salida: ["Limón", "Pimienta rosa", "Menta", "Grosella negra"], corazon: ["Manzana", "Cedro", "Incienso"], fondo: ["Jengibre", "Sándalo", "Pachulí", "Jazmín"] },
+    descripcion: "Fresco y verde, con limón, menta y un fondo amaderado. Va bien para el día a día con calor.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "afnan|9pm night out|Parfum": {
+    notas: { salida: ["Fruta del dragón", "Bergamota", "Coñac", "Lavanda"], corazon: ["Cardamomo", "Gamuza", "Caramelo"], fondo: ["Haba tonka", "Pachulí", "Akigalawood"] },
+    descripcion: "Dulce, frutal y con un toque especiado, de perfil cálido. Pensado para salir de noche.",
+    familia: "Amaderado / Especiado", genero: "unisex",
+  },
+  "afnan|9pm rebel|EDP": {
+    notas: { salida: ["Piña", "Manzana verde", "Mandarina"], corazon: ["Musgo de roble", "Cedro", "Vainilla"], fondo: ["Caramelo", "Maderas", "Ámbar gris", "Almizcle"] },
+    descripcion: "Frutal y dulce, con piña arriba y fondo de caramelo y maderas.",
+    familia: "Floral / Frutal", genero: "unisex",
+  },
+  "afnan|turathi blue|EDP": {
+    notas: { salida: ["Bergamota", "Mandarina"], corazon: ["Ámbar", "Maderas"], fondo: ["Almizcle", "Pachulí", "Especias"] },
+    descripcion: "Fresco y cítrico, con fondo de almizcle y especias suaves. Práctico para todos los días.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "armaf|odyssey nexus|EDP": {
+    notas: { salida: ["Notas marinas", "Bergamota", "Mandarina"], corazon: ["Romero", "Salvia", "Jengibre", "Geranio"], fondo: ["Pachulí", "Incienso", "Maderas"] },
+    descripcion: "Fresco y marino, con romero y salvia en el corazón. Ideal para el calor.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "azzaro|chrome|EDP": {
+    notas: { salida: ["Mandarina verde"], corazon: ["Lavanda"], fondo: ["Pino"] },
+    descripcion: "Fresco y aromático, con mandarina y lavanda sobre un fondo de pino. Para el día a día.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "azzaro|chrome|EDT": {
+    notas: { salida: ["Limón", "Romero", "Bergamota", "Neroli"], corazon: ["Jazmín", "Musgo de roble", "Ciclamen"], fondo: ["Almizcle", "Cedro", "Sándalo"] },
+    descripcion: "Cítrico y aromático, con limón y romero arriba y fondo de cedro y almizcle. Fresco y limpio.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "azzaro|chrome parfum|Parfum": {
+    notas: { salida: ["Bergamota"], corazon: ["Salvia"], fondo: ["Resina de abeto"] },
+    descripcion: "Aromático y fresco, con bergamota, salvia y un fondo resinoso de abeto.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "azzaro|the most wanted intense|EDP": {
+    notas: { salida: ["Cardamomo"], corazon: ["Caramelo"], fondo: ["Madera ámbar"] },
+    descripcion: "Dulce y especiado: cardamomo y caramelo sobre un fondo ámbar cálido.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "azzaro|the most wanted intense|EDT": {
+    notas: { salida: ["Bergamota"], corazon: ["Lavanda"], fondo: ["Licor", "Musgo"] },
+    descripcion: "Lavanda y bergamota con fondo de musgo y un toque de licor. Fresco pero con carácter.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "azzaro|wanted|EDP|50": {
+    notas: { salida: ["Bayas de enebro"], corazon: ["Salvia"], fondo: ["Vetiver"] },
+    descripcion: "Aromático y herbal, con enebro, salvia y vetiver. Seco y masculino.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "azzaro|wanted|EDT": {
+    notas: { salida: ["Limón", "Jengibre", "Lavanda", "Menta"], corazon: ["Manzana", "Cardamomo", "Enebro", "Geranio"], fondo: ["Haba tonka", "Madera ámbar", "Vetiver"] },
+    descripcion: "Cítrico y especiado, con jengibre y lavanda arriba y fondo de haba tonka y vetiver.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "calvin klein|ck one|EDT": {
+    notas: { salida: ["Limón", "Bergamota", "Mandarina", "Cardamomo"], corazon: ["Lirio de los valles", "Jazmín", "Violeta", "Rosa"], fondo: ["Almizcle", "Cedro", "Té verde", "Ámbar"] },
+    descripcion: "Cítrico y limpio, un clásico unisex fresco que va con todo.",
+    genero: "unisex",
+  },
+  "carolina herrera|212 heroes|EDT": {
+    notas: { salida: ["Pera", "Jengibre", "Cannabis"], corazon: ["Geranio", "Salvia"], fondo: ["Almizcle", "Cuero"] },
+    descripcion: "Fresco y especiado, con pera y jengibre arriba y fondo de almizcle y cuero.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "carolina herrera|ch 212 men nyc|EDT|200": {
+    notas: { salida: ["Notas verdes", "Pomelo", "Bergamota", "Lavanda"], corazon: ["Jengibre", "Violeta", "Gardenia", "Salvia"], fondo: ["Almizcle", "Sándalo", "Vetiver", "Incienso"] },
+    descripcion: "Verde y cítrico, con pomelo y lavanda arriba y fondo de almizcle y sándalo. Un clásico fresco.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "carolina herrera|212 sexy|EDP": {
+    notas: { salida: ["Pimienta rosa", "Mandarina", "Bergamota"], corazon: ["Algodón de azúcar", "Gardenia", "Rosa"], fondo: ["Vainilla", "Almizcle", "Sándalo", "Caramelo"] },
+    descripcion: "Dulce y cálido, con vainilla, caramelo y flores blancas. Para salir de noche.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "carolina herrera|212 sexy men|EDT": {
+    notas: { salida: ["Mandarina", "Bergamota", "Notas verdes"], corazon: ["Pimienta", "Cardamomo", "Flores"], fondo: ["Vainilla", "Guayaco", "Sándalo", "Almizcle"] },
+    descripcion: "Vainilla y maderas con especias suaves. Dulzón y cálido, de noche.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "carolina herrera|212 vip black|EDP": {
+    notas: { salida: ["Absenta", "Anís", "Hinojo"], corazon: ["Lavanda"], fondo: ["Almizcle", "Vainilla negra"] },
+    descripcion: "Lavanda con toque anisado sobre un fondo dulce de vainilla. Intenso y nocturno.",
+    familia: "Gourmand / Dulce", genero: "masculino",
+  },
+  "carolina herrera|212 vip black elixir|Elixir": {
+    notas: { salida: ["Lavanda negra", "Pomelo", "Enebro"], corazon: ["Regaliz negro", "Flor de naranjo", "Azafrán"], fondo: ["Vainilla negra", "Roble", "Vetiver"] },
+    descripcion: "Lavanda y regaliz con vainilla y roble. Dulce, aromático y de noche.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "carolina herrera|212 vip men|EDT": {
+    notas: { salida: ["Maracuyá", "Lima", "Pimienta", "Jengibre"], corazon: ["Vodka", "Gin", "Menta", "Especias"], fondo: ["Ámbar", "Cuero", "Maderas"] },
+    descripcion: "Fresco y especiado, con lima, jengibre y un fondo de cuero y ámbar.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "carolina herrera|212 vip rosé|EDP": {
+    notas: { salida: ["Champagne rosado", "Pimienta rosa"], corazon: ["Flor de durazno", "Rosa"], fondo: ["Almizcle blanco", "Maderas"] },
+    descripcion: "Floral y frutal, con durazno y rosa. Alegre, para salir.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|212 vip rosé elixir|Elixir": {
+    notas: { salida: ["Lichi", "Grosella negra", "Mandarina"], corazon: ["Rosa", "Flor de durazno", "Fresia"], fondo: ["Almizcle", "Pachulí", "Vainilla"] },
+    descripcion: "Floral y frutal con lichi y rosa, y un fondo de pachulí y vainilla.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|bad boy cobalt elixir|Elixir": {
+    notas: { salida: ["Pimienta negra", "Salvia"], corazon: ["Trufa", "Maderas"], fondo: ["Vainilla", "Incienso"] },
+    descripcion: "Amaderado con pimienta, trufa y un fondo de vainilla e incienso. Oscuro y cálido.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "carolina herrera|bad boy|EDT": {
+    notas: { salida: ["Pimienta blanca", "Bergamota", "Pimienta rosa"], corazon: ["Cedro", "Salvia"], fondo: ["Haba tonka", "Cacao"] },
+    descripcion: "Especiado y dulzón, con pimienta, cacao y haba tonka. Ideal para la noche.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "carolina herrera|bad boy le parfum|Parfum": {
+    notas: { salida: ["Cáñamo", "Pomelo"], corazon: ["Pimienta negra", "Geranio"], fondo: ["Cuero", "Vetiver"] },
+    descripcion: "Verde y especiado, con pomelo y cáñamo arriba y fondo de cuero y vetiver.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "carolina herrera|ch|EDT": {
+    notas: { salida: ["Bergamota", "Pomelo", "Limón"], corazon: ["Praliné", "Canela", "Jazmín"], fondo: ["Gamuza", "Pachulí", "Sándalo"] },
+    descripcion: "Dulce y amaderado, con praliné, canela y pachulí.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "carolina herrera|ch men|EDT": {
+    notas: { salida: ["Pasto", "Bergamota", "Pomelo"], corazon: ["Nuez moscada", "Violeta", "Azafrán"], fondo: ["Cuero", "Vainilla", "Gamuza"] },
+    descripcion: "Dulce y especiado, con violeta y azafrán sobre un fondo de cuero y vainilla.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "carolina herrera|good girl blush|EDP": {
+    notas: { salida: ["Bergamota", "Almendra amarga"], corazon: ["Peonía", "Ylang-ylang"], fondo: ["Vainilla", "Cumarina"] },
+    descripcion: "Floral y suave, con peonía y ylang-ylang sobre vainilla y almendra.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|good girl blush elixir|Elixir": {
+    notas: { salida: ["Bergamota", "Mandarina"], corazon: ["Ylang-ylang", "Rosa"], fondo: ["Vainilla", "Pachulí"] },
+    descripcion: "Floral con vainilla y pachulí. Más profundo y dulce que el Blush común.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|good girl supreme|EDP": {
+    notas: { salida: ["Frutos rojos", "Jazmín"], corazon: ["Haba tonka", "Tuberosa"], fondo: ["Vetiver"] },
+    descripcion: "Floral y frutal, con tuberosa y haba tonka sobre un fondo de vetiver.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|la bomba|EDP": {
+    notas: { salida: ["Pitahaya", "Piña", "Mandarina"], corazon: ["Frangipani", "Peonía", "Jazmín"], fondo: ["Vainilla", "Pachulí", "Haba tonka"] },
+    descripcion: "Floral y tropical, con pitahaya y piña arriba y fondo de vainilla y pachulí.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|very good girl|EDP|50": {
+    notas: { salida: ["Grosella roja", "Lichi"], corazon: ["Rosa"], fondo: ["Vetiver", "Vainilla"] },
+    descripcion: "Frutal y floral, con grosella, lichi y rosa sobre vainilla y vetiver.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "carolina herrera|very good girl elixir|Elixir": {
+    notas: { salida: ["Cereza negra", "Almendra amarga"], corazon: ["Rosa", "Tuberosa"], fondo: ["Vainilla", "Cacao"] },
+    descripcion: "Gourmand floral: cereza, almendra y vainilla con rosa y tuberosa.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "chanel|allure homme sport|EDT|50": {
+    notas: { salida: ["Naranja", "Notas marinas", "Aldehídos", "Mandarina sanguina"], corazon: ["Pimienta", "Neroli", "Cedro"], fondo: ["Vainilla", "Haba tonka", "Almizcle blanco", "Vetiver"] },
+    descripcion: "Fresco y cítrico con fondo de vainilla y madera. Un clásico deportivo masculino.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|allure homme sport|EDT|150": {
+    notas: { salida: ["Naranja", "Notas marinas", "Aldehídos", "Mandarina sanguina"], corazon: ["Pimienta", "Neroli", "Cedro"], fondo: ["Vainilla", "Haba tonka", "Almizcle blanco", "Vetiver"] },
+    descripcion: "Fresco y cítrico con fondo de vainilla y madera. Un clásico deportivo masculino.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|allure homme sport eau extrême|EDP": {
+    notas: { salida: ["Mandarina", "Menta", "Ciprés", "Salvia"], corazon: ["Pimienta"], fondo: ["Haba tonka", "Almizcle", "Sándalo", "Cedro"] },
+    descripcion: "Fresco y aromático, con mandarina y menta arriba y fondo amaderado.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|allure homme sport superleggera|EDP": {
+    notas: { salida: ["Cítricos", "Mandarina", "Pomelo"], corazon: ["Notas amaderadas", "Cedro"], fondo: ["Almizcle blanco", "Ámbar", "Pachulí", "Sándalo"] },
+    descripcion: "Cítrico y amaderado, con fondo de almizcle y ámbar. Fresco pero con cuerpo.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|bleu de chanel|EDT": {
+    notas: { salida: ["Pomelo", "Limón", "Menta", "Pimienta rosa"], corazon: ["Jengibre", "Nuez moscada", "Jazmín"], fondo: ["Incienso", "Cedro", "Vetiver", "Sándalo"] },
+    descripcion: "Cítrico y amaderado, con menta arriba e incienso en el fondo. Fresco y limpio para todos los días.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|bleu de chanel l'exclusif|Parfum": {
+    descripcion: "Amaderado y ambarado, con sándalo y un fondo cálido.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "chanel|bleu de chanel parfum|Parfum": {
+    notas: { salida: ["Limón", "Bergamota", "Menta", "Artemisa"], corazon: ["Lavanda", "Piña", "Geranio", "Notas verdes"], fondo: ["Sándalo", "Cedro", "Amberwood", "Haba tonka"] },
+    descripcion: "Fresco y aromático, con lavanda y piña en el corazón y fondo de sándalo.",
+    genero: "masculino",
+  },
+  "dior|miss dior|EDP": {
+    notas: { salida: ["Iris", "Peonía", "Lirio de los valles"], corazon: ["Rosa", "Damasco", "Durazno"], fondo: ["Vainilla", "Almizcle", "Haba tonka", "Sándalo"] },
+    descripcion: "Floral y cremoso, con rosa y vainilla. Dulce pero fresco al arranque.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "dior|miss dior essence parfum|Parfum": {
+    notas: { salida: ["Mora", "Saúco"], corazon: ["Jazmín sambac", "Jazmín"], fondo: ["Roble", "Notas amaderadas"] },
+    descripcion: "Frutal y floral, con mora arriba y jazmín en el corazón.",
+    genero: "femenino",
+  },
+  "dior|sauvage elixir|Elixir": {
+    notas: { salida: ["Pomelo", "Canela", "Nuez moscada", "Cardamomo"], corazon: ["Lavanda"], fondo: ["Ámbar", "Regaliz", "Vetiver", "Sándalo"] },
+    descripcion: "Especiado y concentrado, con canela y lavanda sobre un fondo de ámbar y regaliz.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "dior|sauvage extrait|Parfum": {
+    notas: { salida: ["Lavanda", "Ambroxan", "Bergamota"], corazon: ["Oud"], fondo: ["Cedro", "Pachulí", "Vetiver"] },
+    descripcion: "Aromático y amaderado, con lavanda y un corazón de oud.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "dolce & gabbana|light blue|EDT": {
+    notas: { salida: ["Limón", "Manzana verde", "Cedro", "Campanilla"], corazon: ["Jazmín", "Bambú", "Rosa"], fondo: ["Almizcle", "Cedro", "Ámbar"] },
+    descripcion: "Cítrico y fresco, con limón y manzana verde. Liviano para el verano.",
+    genero: "femenino",
+  },
+  "dolce & gabbana|light blue pour homme|EDT": {
+    genero: "masculino",
+  },
+  "giorgio armani|acqua di giò|EDT": {
+    notas: { salida: ["Lima", "Limón", "Bergamota"], corazon: ["Notas marinas", "Romero", "Jazmín"], fondo: ["Almizcle blanco", "Cedro", "Pachulí"] },
+    descripcion: "Fresco, marino y cítrico, un clásico para todos los días y el calor.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "giorgio armani|acqua di giò|Parfum|50": {
+    notas: { salida: ["Notas marinas", "Bergamota"], corazon: ["Romero", "Salvia esclarea", "Geranio"], fondo: ["Incienso", "Pachulí"] },
+    descripcion: "Marino y aromático, con fondo de incienso y pachulí.",
+    genero: "masculino",
+  },
+  "giorgio armani|acqua di giò profondo parfum|Parfum": {
+    genero: "masculino",
+  },
+  "giorgio armani|armani code parfum|Parfum": {
+    notas: { salida: ["Bergamota", "Hoja de bergamota"], corazon: ["Iris", "Aldehídos", "Salvia esclarea"], fondo: ["Haba tonka", "Cedro"] },
+    descripcion: "Limpio y empolvado, con iris y un fondo suave de haba tonka y cedro.",
+    genero: "masculino",
+  },
+  "giorgio armani|i will|EDP": {
+    notas: { salida: ["Cardamomo", "Bergamota"], corazon: ["Lavanda", "Hoja de violeta", "Salvia"], fondo: ["Vainilla", "Cuero", "Maderas"] },
+    descripcion: "Especiado y cálido, con vainilla y cuero en el fondo.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "giorgio armani|stronger with you parfum|Parfum": {
+    notas: { salida: ["Pimienta rosa", "Mandarina"], corazon: ["Lavanda", "Canela", "Salvia"], fondo: ["Vainilla", "Castaña", "Cuero"] },
+    descripcion: "Especiado y dulce, con lavanda y un fondo de vainilla, castaña y cuero.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "jean paul gaultier|divine|EDP": {
+    notas: { salida: ["Calipsona", "Bergamota", "Frutos rojos"], corazon: ["Lirio", "Ylang-ylang", "Jazmín"], fondo: ["Merengue", "Almizcle", "Pachulí"] },
+    descripcion: "Floral y dulce, con un toque salino y fondo de merengue y almizcle.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "jean paul gaultier|divine le parfum|Parfum": {
+    notas: { salida: ["Notas solares", "Lirio"], corazon: ["Frangipani", "Sal marina"], fondo: ["Ámbar", "Benjuí"] },
+    descripcion: "Floral blanco con toque salino y fondo ambarado.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "jean paul gaultier|la belle|EDP": {
+    descripcion: "Dulce y vainillado, con pera en la salida.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "jean paul gaultier|la belle paradise garden|EDP": {
+    notas: { salida: ["Loto azul"], corazon: ["Iris"], fondo: ["Vainilla"] },
+    descripcion: "Floral y polvoriento, con iris y vainilla suave.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "jean paul gaultier|la belle rosea|EDP": {
+    notas: { salida: ["Acorde acuático", "Bergamota"], corazon: ["Peonía", "Rosa", "Violeta"], fondo: ["Vainilla", "Almizcle", "Cedro"] },
+    descripcion: "Floral y fresco, con peonía y rosa sobre un fondo suave de vainilla.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "jean paul gaultier|le beau|EDT": {
+    notas: { salida: ["Bergamota"], corazon: ["Coco"], fondo: ["Haba tonka"] },
+    descripcion: "Fresco y dulce a la vez, con coco y haba tonka marcados.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "jean paul gaultier|le beau le parfum|Parfum": {
+    notas: { salida: ["Piña", "Iris", "Jengibre", "Ciprés"], corazon: ["Coco", "Notas amaderadas"], fondo: ["Haba tonka", "Sándalo", "Ámbar"] },
+    descripcion: "Dulce y tropical, con coco, haba tonka y sándalo.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "jean paul gaultier|le beau paradise garden|EDP": {
+    notas: { salida: ["Notas acuáticas", "Menta", "Jengibre"], corazon: ["Coco salado", "Higo verde"], fondo: ["Sándalo", "Haba tonka"] },
+    descripcion: "Fresco y verde, con coco, higo y menta.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "jean paul gaultier|le male elixir absolu|Parfum": {
+    notas: { salida: ["Ciruela", "Canela", "Cardamomo", "Bergamota"], corazon: ["Lavanda", "Davana", "Artemisa"], fondo: ["Haba tonka", "Benjuí", "Pachulí"] },
+    descripcion: "Dulce y especiado, con ciruela y lavanda sobre un fondo de haba tonka.",
+    genero: "masculino",
+  },
+  "lancôme|idôle aura|EDP": {
+    notas: { salida: ["Sal", "Rosa", "Bergamota"], corazon: ["Rosa", "Jazmín"], fondo: ["Vainilla bourbon", "Almizcle", "Heliotropo"] },
+    descripcion: "Rosa con un toque salino y fondo de vainilla y almizcle.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|idôle|EDP|50": {
+    notas: { salida: ["Pera", "Bergamota", "Pimienta rosa"], corazon: ["Rosa", "Jazmín"], fondo: ["Almizcle blanco", "Vainilla", "Pachulí", "Cedro"] },
+    descripcion: "Floral y suave, con rosa y jazmín sobre almizcle y vainilla.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|idôle|EDT": {
+    notas: { salida: ["Té verde", "Bergamota"], corazon: ["Rosa damascena", "Agua de rosas"], fondo: ["Almizcle", "Pachulí", "Cedro", "Vainilla bourbon"] },
+    descripcion: "Fresco y floral, con té verde y rosa sobre un fondo de almizcle.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|idôle nectar|EDP": {
+    notas: { salida: ["Rosa"], corazon: ["Caramelo", "Pochoclo"], fondo: ["Vainilla"] },
+    descripcion: "Rosa dulce con caramelo y vainilla, bien golosa.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "lancôme|idôle now|EDP": {
+    notas: { salida: ["Rosa"], corazon: ["Orquídea"], fondo: ["Vainilla"] },
+    descripcion: "Rosa empolvada con orquídea y vainilla.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|la nuit trésor|EDP": {
+    notas: { salida: ["Pera", "Mandarina", "Bergamota"], corazon: ["Frutilla", "Rosa negra", "Orquídea de vainilla"], fondo: ["Praliné", "Caramelo", "Vainilla"] },
+    descripcion: "Dulce y frutal, con vainilla, caramelo y praliné de fondo.",
+    genero: "femenino",
+  },
+  "lancôme|la nuit trésor le parfum|Parfum": {
+    notas: { salida: ["Grosella negra"], corazon: ["Rosa"], fondo: ["Cacao", "Pachulí"] },
+    descripcion: "Rosa con grosella negra y cacao amargo de fondo.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|la nuit trésor à la folie|EDP": {
+    notas: { salida: ["Grosella roja", "Pimienta rosa", "Pera", "Bergamota"], corazon: ["Rosa damascena", "Violeta", "Peonía", "Jazmín"], fondo: ["Vainilla bourbon", "Haba tonka", "Benjuí", "Nuez moscada"] },
+    descripcion: "Dulce y floral, con rosa y fondo muy vainillado.",
+    genero: "femenino",
+  },
+  "lancôme|la vie est belle l'elixir|EDP": {
+    notas: { salida: ["Frambuesa", "Licor", "Bergamota de Calabria"], corazon: ["Hoja de violeta", "Rosa"], fondo: ["Manteca de cacao", "Cuero", "Cedro"] },
+    descripcion: "Frutal y goloso, con rosa y un fondo de cacao y cuero.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|la vie est belle rose extraordinaire|EDP": {
+    notas: { salida: ["Bergamota", "Naranja", "Tallos verdes"], corazon: ["Rosa damascena", "Rosa", "Agua de rosas", "Iris"], fondo: ["Ambroxan", "Almizcle", "Maderas", "Sándalo"] },
+    descripcion: "Rosa dulce y cremosa con iris y fondo de maderas y almizcle.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "lancôme|miracle|EDP|50": {
+    notas: { salida: ["Lichi", "Fresia"], corazon: ["Magnolia", "Pimienta", "Jengibre"], fondo: ["Jazmín", "Almizcle", "Ámbar"] },
+    descripcion: "Floral y frutal con un toque especiado, de fondo cálido.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "louis vuitton|afternoon swim|EDP": {
+    descripcion: "Cítrico y fresco, con mandarina y bergamota. Liviano para el verano.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "louis vuitton|california dream|EDP": {
+    descripcion: "Cítrico y suave, con mandarina y un fondo de almizcle y benjuí.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "louis vuitton|on the beach|EDP": {
+    notas: { salida: ["Yuzu", "Neroli"], corazon: ["Romero", "Tomillo", "Pimienta rosa"], fondo: ["Ciprés"] },
+    descripcion: "Cítrico y aromático, con yuzu y tomillo. Fresco para días de playa.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "louis vuitton|pacific chill|EDP": {
+    notas: { salida: ["Cidra", "Menta", "Naranja", "Limón"], corazon: ["Damasco", "Albahaca", "Rosa"], fondo: ["Higo", "Dátil", "Ambrette"] },
+    descripcion: "Frutal y fresco, con cítricos, menta y damasco.",
+    familia: "Floral / Frutal", genero: "unisex",
+  },
+  "louis vuitton|étoile filante|EDP": {
+    notas: { salida: ["Frutilla"], corazon: ["Osmanthus", "Jazmín", "Magnolia"], fondo: ["Almizcle blanco"] },
+    descripcion: "Floral y frutal, con frutilla arriba y magnolia y jazmín en el corazón.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "montale|amber musk|EDP": {
+    notas: { salida: ["Ámbar"], corazon: ["Almizcle blanco"], fondo: ["Ámbar gris", "Cedro"] },
+    descripcion: "Almizcle y ámbar suaves, limpio y envolvente.",
+    familia: "Oriental / Oud", genero: "unisex",
+  },
+  "montale|aqua palma|EDP": {
+    notas: { salida: ["Mandarina", "Bergamota", "Cardamomo", "Pimienta"], corazon: ["Tuberosa", "Rosa", "Jengibre", "Sándalo"], fondo: ["Madera de teca", "Ámbar", "Vainilla", "Haba tonka"] },
+    descripcion: "Frutal y fresco, con mandarina y cardamomo y un fondo de vainilla y teca.",
+    genero: "unisex",
+  },
+  "montale|arabians tonka|EDP": {
+    notas: { salida: ["Azafrán", "Bergamota"], corazon: ["Oud", "Rosa"], fondo: ["Haba tonka", "Caña de azúcar", "Ámbar", "Almizcle blanco"] },
+    descripcion: "Dulce y oriental, con oud y rosa sobre haba tonka y azúcar.",
+    familia: "Oriental / Oud", genero: "unisex",
+  },
+  "montale|black aoud|EDP": {
+    notas: { salida: ["Limón", "Mandarina", "Oud", "Azafrán"], corazon: ["Rosa", "Pachulí"], fondo: ["Cuero", "Guayaco", "Sándalo", "Almizcle blanco"] },
+    descripcion: "Oud con rosa y cuero, intenso y oscuro.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "montale|dark purple|EDP": {
+    notas: { salida: ["Ciruela", "Naranja"], corazon: ["Rosa", "Geranio", "Pachulí", "Frutos rojos"], fondo: ["Ámbar gris", "Madera de teca", "Almizcle blanco"] },
+    descripcion: "Frutal y floral, con ciruela y rosa sobre un fondo de ámbar y teca.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "montale|intense café|EDP": {
+    notas: { salida: ["Notas florales"], corazon: ["Rosa", "Café"], fondo: ["Ámbar", "Vainilla", "Almizcle blanco"] },
+    descripcion: "Café y rosa sobre un fondo dulce de vainilla y ámbar.",
+    genero: "unisex",
+  },
+  "montale|pure gold|EDP": {
+    notas: { salida: ["Mandarina", "Bergamota", "Durazno", "Piña"], corazon: ["Rosa", "Pachulí", "Lirio de los valles", "Violeta"], fondo: ["Ámbar", "Musgo de roble", "Almizcle blanco"] },
+    descripcion: "Floral y frutal, con durazno y piña arriba y rosa en el corazón.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "montale|rose elixir|EDP": {
+    notas: { salida: ["Mandarina", "Naranja", "Bergamota", "Coco"], corazon: ["Rosa", "Flor de naranjo", "Jazmín", "Violeta"], fondo: ["Almizcle", "Musgo de roble", "Azúcar morena", "Ámbar"] },
+    descripcion: "Rosa frutal y dulce, con mandarina arriba y un fondo de azúcar y almizcle.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "montale|roses musk|EDP": {
+    notas: { salida: ["Limón", "Pétalos de rosa"], corazon: ["Rosa"], fondo: ["Ámbar", "Almizcle blanco"] },
+    descripcion: "Rosa limpia con almizcle y un toque de ámbar.",
+    genero: "femenino",
+  },
+  "montale|sensual instinct|EDP": {
+    notas: { salida: ["Bergamota", "Mandarina", "Cardamomo", "Azafrán"], corazon: ["Jazmín", "Rosa", "Tiramisú", "Pachulí"], fondo: ["Cacao", "Café", "Vainilla", "Musgo de roble"] },
+    descripcion: "Gourmand de café, cacao y vainilla con rosa en el corazón.",
+    familia: "Gourmand / Dulce", genero: "unisex",
+  },
+  "montale|starry nights|EDP": {
+    notas: { salida: ["Bergamota", "Limón"], corazon: ["Rosa", "Jazmín", "Pachulí"], fondo: ["Ámbar", "Vainilla", "Almizcle blanco"] },
+    descripcion: "Floral con rosa y jazmín sobre un fondo cálido de vainilla y ámbar.",
+    familia: "Floral / Frutal", genero: "unisex",
+  },
+  "montale|sweet flowers|EDP": {
+    notas: { salida: ["Bergamota", "Durazno", "Jengibre", "Algodón de azúcar"], corazon: ["Jazmín", "Tuberosa", "Violeta", "Pachulí"], fondo: ["Vainilla", "Almizcle blanco", "Sándalo", "Musgo de roble"] },
+    descripcion: "Dulce y floral, con durazno, algodón de azúcar y fondo de vainilla.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "mugler|alien|EDP": {
+    notas: { salida: ["Jazmín sambac"], corazon: ["Cashmeran"], fondo: ["Ámbar"] },
+    descripcion: "Floral blanco con ámbar. Jazmín intenso y fondo cálido.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "mugler|alien goddess|EDP": {
+    notas: { salida: ["Agua de coco", "Bergamota"], corazon: ["Jazmín", "Heliotropo"], fondo: ["Vainilla bourbon", "Cashmeran"] },
+    descripcion: "Floral blanco con coco y vainilla. Cremoso y luminoso.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "mugler|alien pulp|EDP": {
+    notas: { salida: ["Frambuesa", "Cáscara de limón"], corazon: ["Jazmín", "Mandarina verde", "Naranja dulce"], fondo: ["Almizcle", "Cashmeran", "Vainillina"] },
+    descripcion: "Frutal y almizclado, con frambuesa y jazmín. Fresco y dulce.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "mugler|angel|EDP": {
+    descripcion: "Gourmand intenso: pachulí, chocolate, caramelo y vainilla. Dulce y con mucha presencia.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "mugler|angel elixir|Elixir": {
+    notas: { salida: ["Pimienta rosa"], corazon: ["Jazmín", "Ylang-ylang", "Flor de azahar", "Sándalo"], fondo: ["Vainilla bourbon", "Ámbar"] },
+    descripcion: "Floral blanco con sándalo, vainilla y ámbar. Cálido y cremoso.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "mugler|angel nova|EDP": {
+    notas: { salida: ["Frambuesa", "Lichi"], corazon: ["Rosa"], fondo: ["Akigalawood", "Benjuí"] },
+    descripcion: "Frutal y floral, con frambuesa, lichi y rosa sobre un fondo amaderado.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|all of me|EDP": {
+    notas: { salida: ["Magnolia"], corazon: ["Rosa", "Geranio"], fondo: ["Almizcle", "Sándalo"] },
+    descripcion: "Floral suave con almizcle y sándalo.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|all of me intense|EDP": {
+    notas: { salida: ["Iris negro", "Jazmín sambac"], corazon: ["Rosa", "Tuberosa", "Geranio"], fondo: ["Almizcle", "Sándalo", "Vainilla"] },
+    descripcion: "Floral más cálido, con tuberosa, almizcle y vainilla.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|for her|EDP": {
+    notas: { salida: ["Rosa", "Durazno"], corazon: ["Almizcle", "Ámbar"], fondo: ["Pachulí", "Sándalo"] },
+    descripcion: "Almizclado y sensual, con rosa y durazno sobre pachulí.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|for her intense|EDP": {
+    genero: "femenino",
+  },
+  "narciso rodriguez|for her|EDT": {
+    notas: { salida: ["Flor de naranjo africana", "Osmanthus", "Bergamota"], corazon: ["Almizcle", "Ámbar"], fondo: ["Vetiver", "Pachulí", "Vainilla"] },
+    descripcion: "Floral y almizclado, con ámbar y vetiver de fondo.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|for him bleu noir|EDP": {
+    notas: { salida: ["Bergamota", "Pimienta negra"], corazon: ["Almizcle"], fondo: ["Cedro azul", "Ébano"] },
+    descripcion: "Almizclado y amaderado, con toque de pimienta.",
+    genero: "masculino",
+  },
+  "narciso rodriguez|for him bleu noir parfum|Parfum": {
+    notas: { salida: ["Cardamomo", "Ciprés", "Bergamota", "Mandarina"], corazon: ["Iris", "Almizcle", "Gamuza"], fondo: ["Haba tonka", "Sándalo", "Cuero", "Vetiver"] },
+    descripcion: "Amaderado y almizclado, con iris, gamuza y cuero.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "narciso rodriguez|for him vetiver musc|EDT": {
+    notas: { salida: ["Ciprés", "Cardamomo", "Nuez moscada"], corazon: ["Almizcle", "Geranio", "Algas rojas", "Lavanda"], fondo: ["Vetiver", "Cedro", "Pachulí"] },
+    descripcion: "Fresco y aromático, con vetiver y almizcle.",
+    genero: "masculino",
+  },
+  "narciso rodriguez|musc noir|EDP": {
+    notas: { salida: ["Ciruela"], corazon: ["Almizcle", "Heliotropo"], fondo: ["Gamuza"] },
+    descripcion: "Almizclado y dulce, con ciruela y un fondo de gamuza.",
+    genero: "femenino",
+  },
+  "narciso rodriguez|musc noir rose|EDP": {
+    notas: { salida: ["Ciruela", "Pimienta rosa", "Bergamota"], corazon: ["Almizcle", "Rosa", "Tuberosa"], fondo: ["Vainilla"] },
+    descripcion: "Rosa y tuberosa almizcladas, con ciruela al inicio y vainilla de fondo.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "narciso rodriguez|musc nude|EDP": {
+    notas: { salida: ["Flores blancas", "Jazmín", "Pimienta rosa"], corazon: ["Almizcle", "Rosa damascena", "Flor de azahar"], fondo: ["Haba tonka", "Pachulí", "Cedro"] },
+    descripcion: "Floral blanco y almizclado, suave y empolvado.",
+    genero: "femenino",
+  },
+  "paco rabanne|1 million royal parfum|Parfum": {
+    notas: { salida: ["Cardamomo", "Mandarina", "Bergamota"], corazon: ["Lavanda", "Salvia", "Hoja de violeta"], fondo: ["Benjuí", "Cedro", "Pachulí"] },
+    descripcion: "Ámbar especiado con cardamomo y benjuí. Cálido y envolvente.",
+    familia: "Oriental / Oud", genero: "masculino",
+  },
+  "paco rabanne|fame|EDP": {
+    notas: { salida: ["Mango", "Bergamota"], corazon: ["Jazmín", "Incienso"], fondo: ["Vainilla", "Sándalo"] },
+    descripcion: "Frutal y floral, con mango y jazmín sobre sándalo e incienso.",
+    genero: "femenino",
+  },
+  "paco rabanne|fame parfum|Parfum": {
+    notas: { salida: ["Mango", "Bergamota", "Pimienta rosa"], corazon: ["Jazmín", "Incienso", "Pachulí"], fondo: ["Sándalo", "Benjuí", "Almizcle"] },
+    descripcion: "Mango y jazmín con un fondo de incienso, benjuí y sándalo. Cálido y envolvente.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|invictus parfum|Parfum|200": {
+    notas: { salida: ["Notas marinas", "Lavanda", "Pimienta rosa"], corazon: ["Jabón", "Hoja de violeta", "Mirto"], fondo: ["Almizcle", "Cashmeran", "Sándalo"] },
+    descripcion: "Limpio y jabonoso, con lavanda y almizcle. Fresco y discreto.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "paco rabanne|invictus victory|EDP|200": {
+    notas: { salida: ["Pimienta rosa", "Limón"], corazon: ["Incienso", "Lavanda"], fondo: ["Vainilla", "Haba tonka", "Ámbar"] },
+    descripcion: "Vainilla y ámbar con lavanda e incienso. Dulce, cálido y de noche.",
+    familia: "Gourmand / Dulce", genero: "masculino",
+  },
+  "paco rabanne|invictus victory elixir|Elixir|100": {
+    notas: { salida: ["Lavanda", "Cardamomo", "Pimienta negra"], corazon: ["Incienso", "Pachulí"], fondo: ["Vainilla", "Haba tonka"] },
+    descripcion: "Vainilla con lavanda, cardamomo e incienso. Dulce y especiado, para la noche.",
+    familia: "Gourmand / Dulce", genero: "masculino",
+  },
+  "paco rabanne|lady million|EDP": {
+    notas: { salida: ["Frambuesa", "Neroli", "Limón"], corazon: ["Jazmín", "Flor de azahar", "Gardenia"], fondo: ["Miel", "Pachulí", "Ámbar"] },
+    descripcion: "Floral blanco con miel y frambuesa. Dulce y luminoso.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|lady million empire|EDP": {
+    notas: { salida: ["Naranja", "Neroli", "Grosella"], corazon: ["Magnolia", "Flor de azahar", "Osmanthus"], fondo: ["Coñac", "Pachulí", "Almizcle blanco"] },
+    descripcion: "Frutal y floral, con magnolia, osmanto y un fondo de coñac y pachulí.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|lady million royal|EDP|50": {
+    notas: { salida: ["Granada"], corazon: ["Flores blancas"], fondo: ["Maderas"] },
+    descripcion: "Frutal y floral blanco, con granada arriba y fondo amaderado.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|million gold|EDP": {
+    descripcion: "Amaderado y especiado, con sándalo, cedro y mandarina.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "paco rabanne|million gold elixir|Elixir": {
+    notas: { salida: ["Mandarina amarilla"], corazon: ["Sándalo"], fondo: ["Vainilla"] },
+    descripcion: "Vainilla con sándalo y mandarina. Dulce, suave y amaderado.",
+    familia: "Gourmand / Dulce", genero: "masculino",
+  },
+  "paco rabanne|olympéa|EDP": {
+    notas: { salida: ["Jazmín de agua", "Mandarina verde", "Flor de jengibre"], corazon: ["Vainilla", "Sal"], fondo: ["Madera de cachemira", "Ámbar gris", "Sándalo"] },
+    descripcion: "Vainilla salada con flores blancas y ámbar. Dulce y diferente.",
+    familia: "Gourmand / Dulce", genero: "femenino",
+  },
+  "paco rabanne|olympéa flora|EDP": {
+    notas: { salida: ["Grosella negra", "Sorbete", "Pimienta rosa"], corazon: ["Rosa", "Peonía"], fondo: ["Vainilla", "Pachulí", "Madera de cachemira", "Sal"] },
+    descripcion: "Floral y frutal, con grosella, rosa y peonía sobre vainilla y pachulí.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|olympéa parfum|Parfum": {
+    notas: { salida: ["Salvia esclarea", "Pimienta rosa", "Acorde verde"], corazon: ["Jazmín", "Flor de azahar", "Rosa"], fondo: ["Vainilla", "Benjuí", "Almizcle"] },
+    descripcion: "Floral blanco con vainilla y benjuí, y un toque verde al inicio.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|olympéa solar|EDP": {
+    notas: { salida: ["Flor de naranjo", "Cáscara de naranja", "Mandarina"], corazon: ["Notas solares", "Flor de tiaré", "Flores blancas", "Musgo de roble"], fondo: ["Ylang-ylang", "Benjuí"] },
+    descripcion: "Floral blanco y cítrico, con azahar y tiaré. Luminoso y veraniego.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "paco rabanne|phantom|EDT|50": {
+    notas: { salida: ["Lavanda", "Cáscara de limón", "Limón"], corazon: ["Manzana", "Notas terrosas", "Humo", "Pachulí"], fondo: ["Vainilla", "Lavanda", "Vetiver"] },
+    descripcion: "Lavanda y limón con vainilla y vetiver. Aromático, dulce y moderno.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "paco rabanne|phantom elixir|Elixir|50": {
+    notas: { salida: ["Notas marinas"], corazon: ["Notas minerales", "Oud"], fondo: ["Vainilla"] },
+    descripcion: "Fresco y mineral con oud suave y fondo de vainilla.",
+    familia: "Gourmand / Dulce", genero: "masculino",
+  },
+  "paco rabanne|phantom parfum|Parfum": {
+    notas: { salida: ["Cardamomo", "Bergamota", "Ruibarbo", "Limón"], corazon: ["Lavanda", "Cedro", "Pachulí", "Geranio"], fondo: ["Vainilla", "Bálsamo de tolú", "Vetiver"] },
+    descripcion: "Aromático con lavanda, cardamomo y ruibarbo sobre vainilla y vetiver.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "ralph lauren|ralph's club elixir refill|Elixir": {
+    notas: { salida: ["Mandarina verde", "Pomelo", "Cardamomo"], corazon: ["Salvia", "Lavandín", "Geranio", "Iris"], fondo: ["Pachulí", "Bálsamo de abeto", "Cuero", "Incienso"] },
+    descripcion: "Fresco al inicio y después cálido y amaderado, con iris, pachulí e incienso. Pensado para uso masculino.",
+    genero: "masculino",
+  },
+  "ralph lauren|ralph's club parfum|Parfum": {
+    notas: { salida: ["Mandarina", "Manzana", "Cardamomo"], corazon: ["Lavandín", "Salvia", "Geranio"], fondo: ["Vetiver", "Pachulí", "Cashmeran"] },
+    descripcion: "Amaderado y especiado, con cardamomo y manzana arriba y fondo de vetiver y pachulí.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "rasasi|hawas tropical|EDP": {
+    notas: { salida: ["Agua de coco", "Hoja de higuera", "Jengibre"], corazon: ["Coco", "Higo", "Menta"], fondo: ["Sándalo", "Haba tonka", "Almizcle"] },
+    descripcion: "Fresco y tropical, con coco, higo y menta. Liviano para el verano.",
+    familia: "Cítrico / Fresco", genero: "masculino",
+  },
+  "tom ford|beau de jour|EDP": {
+    notas: { salida: ["Lavanda"], corazon: ["Musgo de roble", "Romero", "Menta", "Geranio"], fondo: ["Pachulí", "Ámbar"] },
+    descripcion: "Fougère clásico: lavanda, romero y musgo sobre pachulí y ámbar.",
+    familia: "Amaderado / Especiado", genero: "masculino",
+  },
+  "tom ford|bitter peach|EDP": {
+    notas: { salida: ["Durazno", "Naranja sanguina", "Cardamomo"], corazon: ["Ron", "Coñac", "Jazmín"], fondo: ["Vainilla", "Pachulí", "Haba tonka", "Sándalo"] },
+    descripcion: "Durazno con ron y coñac sobre vainilla y pachulí. Dulce, cálido y envolvente.",
+    familia: "Gourmand / Dulce", genero: "unisex",
+  },
+  "tom ford|café rose|EDP": {
+    notas: { salida: ["Rosa turca", "Café"], corazon: ["Rosa búlgara", "Pachulí", "Cardamomo", "Cilantro"], fondo: ["Incienso", "Sándalo"] },
+    descripcion: "Rosa con café y pachulí sobre incienso y sándalo. Cálido y especiado.",
+    familia: "Floral / Frutal", genero: "femenino",
+  },
+  "tom ford|costa azzurra|EDP": {
+    notas: { salida: ["Madera de deriva", "Algas", "Oud", "Cardamomo"], corazon: ["Ciprés", "Limón", "Mandarina amarilla", "Lavanda"], fondo: ["Incienso", "Vetiver", "Roble", "Vainilla"] },
+    descripcion: "Aromático y marino, con limón y ciprés sobre incienso y vetiver. Fresco y seco.",
+    familia: "Cítrico / Fresco", genero: "unisex",
+  },
+  "tom ford|rose prick|EDP": {
+    notas: { salida: ["Pimienta de Sichuan", "Cúrcuma"], corazon: ["Rosa de mayo", "Rosa búlgara", "Rosa turca"], fondo: ["Pachulí", "Haba tonka"] },
+    descripcion: "Rosa con un toque picante de pimienta y cúrcuma, y fondo de pachulí. Intenso y para usar tanto de día como de noche.",
+    familia: "Floral / Frutal", genero: "unisex",
+  },
+  "valentino|born in roma donna coral fantasy|EDP": {
+    notas: { salida: ["Kiwi", "Naranja de Brasil"], corazon: ["Jazmín", "Rosa", "Ambrette"], fondo: ["Almizcle blanco", "Cedro de Texas"] },
+    descripcion: "Frutal y floral, con kiwi y naranja al inicio y almizcle blanco de fondo.",
+    genero: "femenino",
   },
 };
 
