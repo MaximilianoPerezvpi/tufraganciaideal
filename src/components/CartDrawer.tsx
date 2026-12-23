@@ -17,6 +17,7 @@ import { sorteo } from "@/data/sorteo";
 import { useSorteo } from "@/lib/useSorteo";
 import ImagenProducto from "./ImagenProducto";
 import BotonPedidoWhatsApp from "./BotonPedidoWhatsApp";
+import { presentacion } from "@/lib/presentacion";
 
 /**
  * Carrito lateral: junta varios perfumes para consultarlos en UN mensaje.
@@ -153,8 +154,7 @@ export default function CartDrawer() {
                             {linea.producto.nombre}
                           </h3>
                           <p className="cifras mt-0.5 text-micro text-arena">
-                            {linea.producto.concentracion}{" "}
-                            {linea.producto.volumen_ml} ml
+                            {presentacion(linea.producto, " ")}
                           </p>
 
                           <div className="mt-3 flex items-center justify-between gap-3">

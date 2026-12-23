@@ -10,6 +10,7 @@ import ImagenProducto from "./ImagenProducto";
 import BarraIntensidad from "./BarraIntensidad";
 import BotonPedidoWhatsApp from "./BotonPedidoWhatsApp";
 import BotonAgregarCarrito from "./BotonAgregarCarrito";
+import { presentacion } from "@/lib/presentacion";
 
 /** Vista rápida: pirámide olfativa y métricas sin salir del catálogo. */
 export default function VistaRapidaModal({
@@ -43,14 +44,15 @@ export default function VistaRapidaModal({
           <h2 className="mt-1 font-display text-[1.5rem] font-light leading-tight text-marfil">
             {producto.nombre}
           </h2>
-          <p className="cifras mt-1 text-sm text-arena">
-            {producto.concentracion} · {producto.volumen_ml} ml
-          </p>
+          {presentacion(producto) && (
+            <p className="cifras mt-1 text-sm text-arena">{presentacion(producto)}</p>
+          )}
 
           <p className="cifras mt-4 text-2xl text-champan">
             {precio(producto.precio_uyu)}
           </p>
 
+          {producto.longevidad !== undefined && producto.proyeccion !== undefined && (
           <div className="mt-5 flex flex-col gap-3">
             <BarraIntensidad
               etiqueta="Duración"
@@ -63,6 +65,7 @@ export default function VistaRapidaModal({
               detalle={textoProyeccion(producto.proyeccion)}
             />
           </div>
+          )}
 
           {producto.notas ? (
             <dl className="mt-5 space-y-1.5 text-micro">

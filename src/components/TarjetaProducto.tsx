@@ -12,6 +12,7 @@ import BotonAgregarCarrito from "./BotonAgregarCarrito";
 import Estrellas from "./Estrellas";
 import ImagenProducto from "./ImagenProducto";
 import VistaRapidaModal from "./VistaRapidaModal";
+import { presentacion } from "@/lib/presentacion";
 
 /**
  * Tarjeta de producto: un frasco original sellado.
@@ -99,9 +100,9 @@ export default function TarjetaProducto({
         )}
 
         {/* Ficha técnica: lo primero que mira alguien que ya sabe qué busca. */}
-        <p className="cifras mt-1 text-sm text-arena">
-          {producto.concentracion} · {producto.volumen_ml} ml
-        </p>
+        {presentacion(producto) && (
+          <p className="cifras mt-1 text-sm text-arena">{presentacion(producto)}</p>
+        )}
 
         {/* Descripción y pirámide solo con ficha verificada: sin ella, la
             descripción repetiría lo que ya dice la línea de arriba. */}

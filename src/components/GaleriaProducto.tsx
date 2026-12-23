@@ -6,6 +6,7 @@ import type { Producto } from "@/data/productos";
 import { fotosExtra } from "@/data/tienda";
 import ImagenProducto from "./ImagenProducto";
 import Modal from "./Modal";
+import { presentacion } from "@/lib/presentacion";
 
 /**
  * Foto(s) de la ficha con ampliación (auditoría #24).
@@ -24,7 +25,7 @@ export default function GaleriaProducto({ producto }: { producto: Producto }) {
 
   const alt = (i: number) =>
     i === 0
-      ? `${producto.nombre} de ${producto.casa}, ${producto.concentracion} ${producto.volumen_ml} ml`
+      ? [`${producto.nombre} de ${producto.casa}`, presentacion(producto, " ")].filter(Boolean).join(", ")
       : `${producto.nombre} de ${producto.casa}, foto ${i + 1}`;
 
   const badge = (

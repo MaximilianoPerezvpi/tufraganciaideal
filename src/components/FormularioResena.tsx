@@ -91,7 +91,7 @@ export default function FormularioResena({ slug }: { slug?: string }) {
             <option value="">Opinión general de la tienda</option>
             {PRODUCTOS_ORDENADOS.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.casa} — {p.nombre} {p.volumen_ml} ml
+                {p.casa} — {p.nombre}{p.volumen_ml ? ` ${p.volumen_ml} ml` : ""}
               </option>
             ))}
           </select>

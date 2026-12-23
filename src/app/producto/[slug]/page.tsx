@@ -10,6 +10,7 @@ import {
 } from "@/data/productos";
 import { productoJsonLd } from "@/lib/jsonld";
 import { precio } from "@/lib/format";
+import { nombreConPresentacion } from "@/lib/presentacion";
 
 type Parametros = { params: Promise<{ slug: string }> };
 
@@ -25,7 +26,7 @@ export async function generateMetadata({
   const producto = buscarProducto(slug);
   if (!producto) return {};
 
-  const titulo = `${producto.casa} ${producto.nombre} ${producto.concentracion} ${producto.volumen_ml} ml`;
+  const titulo = nombreConPresentacion(producto);
   // Foto propia (cuadrada) o el OG del sitio (1200×630) si todavía no la subiste.
   const imagen = producto.imagen
     ? { url: producto.imagen, width: 1000, height: 1000, alt: titulo }

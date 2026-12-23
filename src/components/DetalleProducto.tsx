@@ -21,6 +21,7 @@ import Estrellas from "./Estrellas";
 import ResenasProducto from "./ResenasProducto";
 import BotonPedidoWhatsApp from "./BotonPedidoWhatsApp";
 import BotonAgregarCarrito from "./BotonAgregarCarrito";
+import { presentacion } from "@/lib/presentacion";
 
 const CONFIANZA = [
   "100% Original Sellado",
@@ -107,9 +108,11 @@ export default function DetalleProducto({
           )}
 
           {/* Tamaño bien visible (auditoría #08): formato único por perfume. */}
-          <p className="cifras mt-3 inline-flex self-start rounded-full border border-champan/25 bg-champan/[0.07] px-3.5 py-1 text-sm font-semibold text-champan">
-            {producto.concentracion} · {producto.volumen_ml} ml
-          </p>
+          {presentacion(producto) && (
+            <p className="cifras mt-3 inline-flex self-start rounded-full border border-champan/25 bg-champan/[0.07] px-3.5 py-1 text-sm font-semibold text-champan">
+              {presentacion(producto)}
+            </p>
+          )}
 
           <p className="mt-5 max-w-[52ch] leading-relaxed text-arena">
             {producto.descripcion}
@@ -132,7 +135,8 @@ export default function DetalleProducto({
             pedido.
           </p>
 
-          {/* Indicadores técnicos */}
+          {/* Indicadores técnicos: solo con concentración confirmada (se estiman a partir de ella). */}
+          {producto.longevidad !== undefined && producto.proyeccion !== undefined && (
           <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-borde bg-carbon p-4">
             <BarraIntensidad
               etiqueta="Duración"
@@ -149,6 +153,7 @@ export default function DetalleProducto({
               con la piel y el clima.
             </p>
           </div>
+          )}
 
           {/* Consulta por WhatsApp: la única acción de compra. */}
           <div ref={botonPrincipalRef} className="mt-6">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Producto } from "@/data/productos";
+import { presentacion } from "@/lib/presentacion";
 
 /**
  * Foto de un producto — o, si todavía no la subiste, un placeholder de lujo
@@ -28,7 +29,7 @@ export default function ImagenProducto({
   return (
     <Image
       src={producto.imagen}
-      alt={`${producto.nombre} de ${producto.casa}, ${producto.concentracion} ${producto.volumen_ml} ml`}
+      alt={[`${producto.nombre} de ${producto.casa}`, presentacion(producto, " ")].filter(Boolean).join(", ")}
       fill
       sizes={sizes}
       priority={prioridad}

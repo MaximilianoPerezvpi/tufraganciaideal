@@ -46,7 +46,7 @@ const OCASIONES_POR_FAMILIA: Record<FamiliaOlfativa, string[]> = {
  */
 export function ocasionesDe(producto: Producto): string[] {
   const set = new Set([
-    ...OCASIONES_POR_CONCENTRACION[producto.concentracion],
+    ...(producto.concentracion ? OCASIONES_POR_CONCENTRACION[producto.concentracion] : []),
     ...(producto.familiaOlfativa
       ? OCASIONES_POR_FAMILIA[producto.familiaOlfativa]
       : []),

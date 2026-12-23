@@ -1,4 +1,5 @@
 import type { Producto } from "@/data/productos";
+import { presentacion } from "@/lib/presentacion";
 
 /**
  * ANALÍTICA — Google Analytics 4 + Meta Pixel
@@ -59,7 +60,7 @@ function itemGa4(p: Producto) {
     item_name: `${p.casa} ${p.nombre}`,
     item_brand: p.casa,
     item_category: p.categoria,
-    item_variant: `${p.concentracion} ${p.volumen_ml} ml`,
+    item_variant: presentacion(p, " "),
     price: p.precio_uyu,
   };
 }

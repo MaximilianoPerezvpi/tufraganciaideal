@@ -1,6 +1,7 @@
 import type { Producto } from "@/data/productos";
 import type { PerfumeOferta } from "@/data/ofertaEspecial";
 import { linkWhatsApp } from "@/lib/site";
+import { nombreConPresentacion } from "@/lib/presentacion";
 
 /**
  * MENSAJES DE WHATSAPP
@@ -21,7 +22,7 @@ function monto(valor: number): string {
 
 /** "Lattafa Khamrah EDP 100 ml": casa, nombre y presentación exactos. */
 export function nombreCompleto(p: Producto): string {
-  return `${p.casa} ${p.nombre} ${p.concentracion} ${p.volumen_ml} ml`;
+  return nombreConPresentacion(p);
 }
 
 /** Consulta / pedido de un perfume (tarjeta, ficha, vista rápida). */

@@ -5,6 +5,7 @@ import {
 } from "@/data/productos";
 import { site } from "@/lib/site";
 import { calificacionDe, resenasDe } from "@/lib/resenas";
+import { nombreConPresentacion } from "@/lib/presentacion";
 
 /**
  * Datos estructurados del catálogo (schema.org/ItemList + Product).
@@ -39,12 +40,12 @@ export function catalogoJsonLd() {
       position: i + 1,
       item: {
         "@type": "Product",
-        name: `${p.casa} ${p.nombre} ${p.concentracion} ${p.volumen_ml} ml`,
+        name: nombreConPresentacion(p),
         brand: { "@type": "Brand", name: p.casa },
         category: "Perfume",
         description: p.descripcion,
         image: `${site.url}${imagenUrl(p)}`,
-        size: `${p.volumen_ml} ml`,
+        size: p.volumen_ml ? `${p.volumen_ml} ml` : undefined,
         offers: oferta(p),
       },
     })),
@@ -83,12 +84,12 @@ export function productoJsonLd(p: Producto) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${p.casa} ${p.nombre} ${p.concentracion} ${p.volumen_ml} ml`,
+    name: nombreConPresentacion(p),
     brand: { "@type": "Brand", name: p.casa },
     category: "Perfume",
     description: p.descripcion,
     image: `${site.url}${imagenUrl(p)}`,
-    size: `${p.volumen_ml} ml`,
+    size: p.volumen_ml ? `${p.volumen_ml} ml` : undefined,
     url,
     offers: oferta(p, url),
     ...calificacionJsonLd(p),
