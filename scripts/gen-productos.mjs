@@ -955,9 +955,7 @@ const BESPOKE = {
     genero: "masculino",
   },
   "mast perfume|rome melancholia|null": {
-    notas: { salida: ["Frutas amarillas"], corazon: ["Flores blancas", "Lavanda", "Caramelo", "Violeta"], fondo: ["Ámbar blanco"] },
-    descripcion: "Floral y dulce, con violeta y caramelo sobre ámbar blanco.",
-    familia: "Floral / Frutal", genero: "femenino",
+    genero: "masculino",
   },
   "montale|amber musk|EDP": {
     notas: { salida: ["Ámbar"], corazon: ["Almizcle blanco"], fondo: ["Ámbar gris", "Cedro"] },
