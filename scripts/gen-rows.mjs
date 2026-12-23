@@ -235,7 +235,7 @@ export const rows = [
 ["Afnan","9PM Rebel",2990,100,"EDP","árabes",true,1],
 ["Afnan","Supremacy Collector’s Edition",3690,0,null,"árabes",true,1],
 ["Afnan","Turathi Blue",2890,90,"EDP","árabes",true,1],
-["Ahmed Al Maghribi","Kaaf",2790,0,null,"árabes",true,1],
+["Ahmed Al Maghribi","Kaaf",2790,0,"Parfum","árabes",true,1],
 ["Al Haramain","Amber Oud Dubai Night",3490,100,null,"árabes",true,1],
 ["Armaf","Club de Nuit Elite",3500,0,null,"árabes",true,1],
 ["Armaf","Odyssey Nexus",2190,100,"EDP","árabes",true,1],
